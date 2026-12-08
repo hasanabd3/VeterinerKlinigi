@@ -1,0 +1,47 @@
+﻿@model VeterinerKlinigi.Models.EvcilHayvan
+
+@{
+    ViewData["Title"] = "Hayvan Detayları";
+}
+
+<h2 class="mb-4">Hayvan Detayları</h2>
+
+<div class="card">
+    <div class="card-header">
+        <h4>@Model.Ad</h4>
+    </div>
+
+    <div class="card-body">
+        <dl class="row">
+
+            <dt class="col-sm-3">Hayvan Adı</dt>
+            <dd class="col-sm-9">@Model.Ad</dd>
+
+            <dt class="col-sm-3">Tür</dt>
+            <dd class="col-sm-9">@Model.Tur</dd>
+
+            <dt class="col-sm-3">Irk</dt>
+            <dd class="col-sm-9">@Model.Irk</dd>
+
+            <dt class="col-sm-3">Doğum Tarihi</dt>
+            <dd class="col-sm-9">
+                @Model.DogumTarihi.ToString("dd.MM.yyyy")
+            </dd>
+
+            <dt class="col-sm-3">Kilo</dt>
+            <dd class="col-sm-9">@Model.Kilo kg</dd>
+
+        </dl>
+
+        <a asp-action="Edit"
+           asp-route-id="@Model.Id"
+           class="btn btn-warning">
+            Düzenle
+        </a>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Geri Dön
+        </a>
+    </div>
+</div>
