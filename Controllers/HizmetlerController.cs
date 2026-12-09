@@ -1,5 +1,5 @@
-
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using VeterinerKlinigi.Models;
 using VeterinerKlinigi.Data;
@@ -13,13 +13,15 @@ public class HizmetlerController : Controller
         _context = context;
     }
 
-    // GET: HIZMETS
-    public async Task<IActionResult> Index()    
+    // Hizmetleri listeleme
+    [AllowAnonymous]
+    public async Task<IActionResult> Index()
     {
         return View(await _context.Hizmetler.ToListAsync());
     }
 
-    // GET: HIZMETS/Details/5
+    // Hizmet detaylari
+    [AllowAnonymous]
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null)
@@ -29,6 +31,7 @@ public class HizmetlerController : Controller
 
         var hizmet = await _context.Hizmetler
             .FirstOrDefaultAsync(m => m.Id == id);
+
         if (hizmet == null)
         {
             return NotFound();
@@ -37,29 +40,33 @@ public class HizmetlerController : Controller
         return View(hizmet);
     }
 
-    // GET: HIZMETS/Create
+    // Yeni hizmet ekleme sayfasi
+    [Authorize(Roles = "Admin")]
     public IActionResult Create()
     {
         return View();
     }
 
-    // POST: HIZMETS/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+    // Yeni hizmet kaydetme
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Id,Ad,Aciklama,Sure,Ucret")] Hizmet hizmet)
+    public async Task<IActionResult> Create(
+        [Bind("Ad,Aciklama,Sure,Ucret")] Hizmet hizmet)
     {
         if (ModelState.IsValid)
         {
             _context.Add(hizmet);
             await _context.SaveChangesAsync();
+
             return RedirectToAction(nameof(Index));
         }
+
         return View(hizmet);
     }
 
-    // GET: HIZMETS/Edit/5
+    // Hizmet duzenleme sayfasi
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -68,19 +75,22 @@ public class HizmetlerController : Controller
         }
 
         var hizmet = await _context.Hizmetler.FindAsync(id);
+
         if (hizmet == null)
         {
             return NotFound();
         }
+
         return View(hizmet);
     }
 
-    // POST: HIZMETS/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+    // Hizmet guncelleme
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id, [Bind("Id,Ad,Aciklama,Sure,Ucret")] Hizmet hizmet)
+    public async Task<IActionResult> Edit(
+        int? id,
+        [Bind("Id,Ad,Aciklama,Sure,Ucret")] Hizmet hizmet)
     {
         if (id != hizmet.Id)
         {
@@ -100,17 +110,18 @@ public class HizmetlerController : Controller
                 {
                     return NotFound();
                 }
-                else
-                {
-                    throw;
-                }
+
+                throw;
             }
+
             return RedirectToAction(nameof(Index));
         }
+
         return View(hizmet);
     }
 
-    // GET: HIZMETS/Delete/5
+    // Hizmet silme sayfasi
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)
@@ -120,6 +131,7 @@ public class HizmetlerController : Controller
 
         var hizmet = await _context.Hizmetler
             .FirstOrDefaultAsync(m => m.Id == id);
+
         if (hizmet == null)
         {
             return NotFound();
@@ -128,18 +140,37 @@ public class HizmetlerController : Controller
         return View(hizmet);
     }
 
-    // POST: HIZMETS/Delete/5
+    // Hizmet silme islemi
+    [Authorize(Roles = "Admin")]
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int? id)
     {
         var hizmet = await _context.Hizmetler.FindAsync(id);
-        if (hizmet != null)
+
+        if (hizmet == null)
         {
-            _context.Hizmetler.Remove(hizmet);
+            return NotFound();
         }
 
+        bool kullaniliyor =
+            await _context.Randevular
+                .AnyAsync(r => r.HizmetId == hizmet.Id)
+            ||
+            await _context.VeterinerHizmetler
+                .AnyAsync(v => v.HizmetId == hizmet.Id);
+
+        if (kullaniliyor)
+        {
+            TempData["Hata"] =
+                "Bu hizmet kullanıldığı için silinemez.";
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        _context.Hizmetler.Remove(hizmet);
         await _context.SaveChangesAsync();
+
         return RedirectToAction(nameof(Index));
     }
 
