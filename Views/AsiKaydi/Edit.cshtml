@@ -1,0 +1,89 @@
+﻿@model VeterinerKlinigi.Models.AsiKaydi
+
+@{
+    ViewData["Title"] = "Aşı Kaydını Düzenle";
+}
+
+<h2 class="mb-4">Aşı Kaydını Düzenle</h2>
+
+<div class="row">
+    <div class="col-md-6">
+
+        <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label asp-for="EvcilHayvanId"
+                       class="form-label"></label>
+
+                <select asp-for="EvcilHayvanId"
+                        class="form-select">
+
+                    <option value="0">Hayvan seçiniz</option>
+
+                    @foreach (var hayvan in ViewBag.Hayvanlar)
+                    {
+                        <option value="@hayvan.Id">
+                            @hayvan.Ad - @hayvan.Tur (ID: @hayvan.Id)
+                        </option>
+                    }
+
+                </select>
+
+                <span asp-validation-for="EvcilHayvanId"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="AsiAdi"
+                       class="form-label"></label>
+
+                <input asp-for="AsiAdi"
+                       class="form-control" />
+
+                <span asp-validation-for="AsiAdi"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="AsiTarihi"
+                       class="form-label"></label>
+
+                <input asp-for="AsiTarihi" type="date"
+                       class="form-control"
+                       max="@DateTime.Today.ToString("yyyy-MM-dd")" />
+
+                <span asp-validation-for="AsiTarihi"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="SonrakiDozTarihi"
+                       class="form-label"></label>
+
+                <input asp-for="SonrakiDozTarihi" type="date"
+                       class="form-control" />
+
+                <span asp-validation-for="SonrakiDozTarihi"
+                      class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Güncelle
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Geri Dön
+            </a>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
