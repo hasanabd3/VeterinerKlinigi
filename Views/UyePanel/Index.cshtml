@@ -1,0 +1,139 @@
+﻿@model VeterinerKlinigi.Models.UyePanelViewModel
+
+@{
+    ViewData["Title"] = "Üye Paneli";
+}
+
+<h2 class="mb-3">Üye Paneli</h2>
+
+<p class="text-muted">
+    Hoş geldiniz, @User.Identity?.Name
+</p>
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-4">
+        <div class="card border-success h-100">
+            <div class="card-body">
+                <h5 class="text-success">Hayvanlarım</h5>
+                <h2>@Model.HayvanSayisi</h2>
+                <p>Kayıtlı evcil hayvan</p>
+
+                <a asp-controller="EvcilHayvan"
+                   asp-action="Index"
+                   class="btn btn-outline-success">
+                    Hayvanlarımı Görüntüle
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-primary h-100">
+            <div class="card-body">
+                <h5 class="text-primary">Aşı Kayıtlarım</h5>
+                <h2>@Model.AsiSayisi</h2>
+                <p>Toplam aşı kaydı</p>
+
+                <a asp-controller="AsiKaydi"
+                   asp-action="Index"
+                   class="btn btn-outline-primary">
+                    Aşılarımı Görüntüle
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card border-warning h-100">
+            <div class="card-body">
+                <h5 class="text-warning">Yaklaşan Aşılar</h5>
+                <h2>@Model.YaklasanAsiSayisi</h2>
+                <p>Önümüzdeki 30 gün</p>
+
+                <a asp-controller="AsiKaydi"
+                   asp-action="YaklasanAsilar"
+                   class="btn btn-outline-warning">
+                    Yaklaşan Aşılarım
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<h4 class="mb-3">Hayvanlarım</h4>
+
+@if (!Model.Hayvanlar.Any())
+{
+    <div class="alert alert-info">
+        Henüz kayıtlı hayvanınız bulunmamaktadır.
+    </div>
+}
+else
+{
+    <div class="row g-3 mb-4">
+        @foreach (var hayvan in Model.Hayvanlar)
+        {
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5>@hayvan.Ad</h5>
+
+                        <p>Tür: @hayvan.Tur</p>
+                        <p>Irk: @hayvan.Irk</p>
+                        <p>Kilo: @hayvan.Kilo kg</p>
+
+                        <a asp-controller="EvcilHayvan"
+                           asp-action="Details"
+                           asp-route-id="@hayvan.Id"
+                           class="btn btn-info btn-sm">
+                            Detay
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<h4 class="mb-3 mt-4">Yaklaşan Aşılarım</h4>
+
+@if (!Model.YaklasanAsilar.Any())
+{
+    <div class="alert alert-success">
+        Yaklaşan aşı kaydınız bulunmamaktadır.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>Hayvan Adı</th>
+                    <th>Aşı Adı</th>
+                    <th>Sonraki Doz Tarihi</th>
+                    <th>Kalan Gün</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var asi in Model.YaklasanAsilar)
+                {
+                    <tr>
+                        <td>@asi.EvcilHayvan?.Ad</td>
+                        <td>@asi.AsiAdi</td>
+                        <td>
+                            @asi.SonrakiDozTarihi.ToString("dd.MM.yyyy")
+                        </td>
+                        <td>
+                            @((asi.SonrakiDozTarihi.Date -
+                                DateTime.Today).Days) gün
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
