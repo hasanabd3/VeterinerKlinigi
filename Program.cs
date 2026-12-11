@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using VeterinerKlinigi.Data;
+using VeterinerKlinigi.Services;
+using VeterinerKlinigi.Mcp;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,6 +19,10 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options =>
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<AsiService>();
+builder.Services.AddMcpServer()
+    .WithHttpTransport()
+    .WithTools<AsiMcpTools>();
 
 var app = builder.Build();
 using (var scope = app.Services.CreateScope())
@@ -53,5 +59,7 @@ app.MapControllerRoute(
 
 app.MapRazorPages()
    .WithStaticAssets();
-
+app.MapMcp("/mcp")
+    .RequireAuthorization(policy =>
+        policy.RequireRole("Üye"));
 app.Run();

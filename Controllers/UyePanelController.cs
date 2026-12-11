@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VeterinerKlinigi.Data;
 using VeterinerKlinigi.Models;
+using VeterinerKlinigi.Services;
 
 namespace VeterinerKlinigi.Controllers
 {
@@ -12,13 +13,16 @@ namespace VeterinerKlinigi.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly UserManager<IdentityUser> _userManager;
+        private readonly AsiService _asiService;
 
         public UyePanelController(
             ApplicationDbContext context,
-            UserManager<IdentityUser> userManager)
+            UserManager<IdentityUser> userManager,
+            AsiService asiService)
         {
             _context = context;
             _userManager = userManager;
+            _asiService = asiService;
         }
 
         public async Task<IActionResult> Index()
@@ -30,9 +34,6 @@ namespace VeterinerKlinigi.Controllers
                 return Challenge();
             }
 
-            var bugun = DateTime.Today;
-            var sonTarih = bugun.AddDays(30);
-
             var hayvanlar = await _context.EvcilHayvanlar
                 .Where(h => h.SahipId == userId)
                 .ToListAsync();
@@ -41,14 +42,8 @@ namespace VeterinerKlinigi.Controllers
                 .CountAsync(a =>
                     a.EvcilHayvan!.SahipId == userId);
 
-            var yaklasanAsilar = await _context.AsiKayitlari
-                .Include(a => a.EvcilHayvan)
-                .Where(a =>
-                    a.EvcilHayvan!.SahipId == userId &&
-                    a.SonrakiDozTarihi >= bugun &&
-                    a.SonrakiDozTarihi <= sonTarih)
-                .OrderBy(a => a.SonrakiDozTarihi)
-                .ToListAsync();
+            var yaklasanAsilar = await _asiService
+                .YaklasanAsilariGetirAsync(userId);
 
             var model = new UyePanelViewModel
             {

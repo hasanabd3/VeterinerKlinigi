@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using VeterinerKlinigi.Data;
 using VeterinerKlinigi.Models;
+using VeterinerKlinigi.Services;
 
 namespace VeterinerKlinigi.Controllers
 {
@@ -12,44 +13,38 @@ namespace VeterinerKlinigi.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly UserManager<IdentityUser> _userManager;
+        private readonly AsiService _asiService;
 
         public AsiKaydiController(
-            ApplicationDbContext context,
-            UserManager<IdentityUser> userManager)
+        ApplicationDbContext context,
+        UserManager<IdentityUser> userManager,
+        AsiService asiService)
         {
             _context = context;
             _userManager = userManager;
+            _asiService = asiService;
         }
 
         // Aşı kayıtlarını listeleme
         public async Task<IActionResult> Index()
         {
             var userId = _userManager.GetUserId(User);
+            var adminMi = User.IsInRole("Admin");
 
-            var sorgu = _context.AsiKayitlari
-                .Include(a => a.EvcilHayvan)
-                .AsQueryable();
-
-            if (User.IsInRole("Admin"))
-            {
-                // Admin tüm aşı kayıtlarını görebilir.
-            }
-            else if (User.IsInRole("Üye"))
-            {
-                sorgu = sorgu.Where(a =>
-                    a.EvcilHayvan!.SahipId == userId);
-            }
-            else
+            if (!adminMi && !User.IsInRole("Üye"))
             {
                 return Forbid();
             }
 
-            var asiKayitlari = await sorgu
-                .OrderBy(a => a.SonrakiDozTarihi)
-                .ToListAsync();
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Forbid();
+            }
+
+            var asiKayitlari = await _asiService
+                .AsilariGetirAsync(userId, adminMi);
 
             return View(asiKayitlari);
-
         }
         // Aşı ekleme sayfasını açma
         [Authorize(Roles = "Admin")]
@@ -108,31 +103,25 @@ namespace VeterinerKlinigi.Controllers
             return View(asiKaydi);
         }
         // Aşı detaylarını görüntüleme
+
         [HttpGet]
         public async Task<IActionResult> Details(int id)
         {
             var userId = _userManager.GetUserId(User);
+            var adminMi = User.IsInRole("Admin");
 
-            var sorgu = _context.AsiKayitlari
-                .Include(a => a.EvcilHayvan)
-                .AsQueryable();
-
-            if (User.IsInRole("Admin"))
-            {
-                // Admin tüm aşı kayıtlarını görebilir.
-            }
-            else if (User.IsInRole("Üye"))
-            {
-                sorgu = sorgu.Where(a =>
-                    a.EvcilHayvan!.SahipId == userId);
-            }
-            else
+            if (!adminMi && !User.IsInRole("Üye"))
             {
                 return Forbid();
             }
 
-            var asiKaydi = await sorgu
-                .FirstOrDefaultAsync(a => a.Id == id);
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Forbid();
+            }
+
+            var asiKaydi = await _asiService
+                .AsiDetayGetirAsync(id, userId, adminMi);
 
             if (asiKaydi == null)
             {
@@ -141,6 +130,7 @@ namespace VeterinerKlinigi.Controllers
 
             return View(asiKaydi);
         }
+
         // Aşı düzenleme sayfasını açma
         [Authorize(Roles = "Admin")]
         [HttpGet]
@@ -261,32 +251,20 @@ namespace VeterinerKlinigi.Controllers
         public async Task<IActionResult> YaklasanAsilar()
         {
             var userId = _userManager.GetUserId(User);
+            var adminMi = User.IsInRole("Admin");
 
-            var bugun = DateTime.Today;
-            var sonTarih = bugun.AddDays(30);
-
-            var sorgu = _context.AsiKayitlari
-                .Include(a => a.EvcilHayvan)
-                .Where(a => a.SonrakiDozTarihi >= bugun &&
-                            a.SonrakiDozTarihi <= sonTarih);
-
-            if (User.IsInRole("Admin"))
-            {
-                // Admin tüm yaklaşan aşıları görebilir.
-            }
-            else if (User.IsInRole("Üye"))
-            {
-                sorgu = sorgu.Where(a =>
-                    a.EvcilHayvan!.SahipId == userId);
-            }
-            else
+            if (!adminMi && !User.IsInRole("Üye"))
             {
                 return Forbid();
             }
 
-            var asilar = await sorgu
-                .OrderBy(a => a.SonrakiDozTarihi)
-                .ToListAsync();
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Forbid();
+            }
+
+            var asilar = await _asiService
+                .YaklasanAsilariGetirAsync(userId, adminMi);
 
             return View(asilar);
         }
