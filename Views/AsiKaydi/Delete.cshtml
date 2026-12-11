@@ -1,0 +1,51 @@
+﻿@model VeterinerKlinigi.Models.AsiKaydi
+
+@{
+    ViewData["Title"] = "Aşı Kaydını Sil";
+}
+
+<h2 class="mb-4">Aşı Kaydını Sil</h2>
+
+<div class="alert alert-warning">
+    Bu aşı kaydını silmek istediğinizden emin misiniz?
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+
+        <dl class="row">
+
+            <dt class="col-sm-3">Hayvan Adı</dt>
+            <dd class="col-sm-9">@Model.EvcilHayvan?.Ad</dd>
+
+            <dt class="col-sm-3">Aşı Adı</dt>
+            <dd class="col-sm-9">@Model.AsiAdi</dd>
+
+            <dt class="col-sm-3">Aşı Tarihi</dt>
+            <dd class="col-sm-9">
+                @Model.AsiTarihi.ToString("dd.MM.yyyy")
+            </dd>
+
+            <dt class="col-sm-3">Sonraki Doz Tarihi</dt>
+            <dd class="col-sm-9">
+                @Model.SonrakiDozTarihi.ToString("dd.MM.yyyy")
+            </dd>
+
+        </dl>
+
+        <form asp-action="Delete" method="post">
+
+            <input type="hidden" asp-for="Id" />
+
+            <button type="submit" class="btn btn-danger">
+                Evet, Sil
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Vazgeç
+            </a>
+
+        </form>
+
+    </div>
+</div>

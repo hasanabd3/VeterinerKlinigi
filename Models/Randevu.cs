@@ -10,6 +10,8 @@ namespace VeterinerKlinigi.Models
         [Required]
         public int EvcilHayvanId { get; set; }
 
+        public EvcilHayvan EvcilHayvan { get; set; } = null!;
+
         [Required]
         public int VeterinerId { get; set; }
 

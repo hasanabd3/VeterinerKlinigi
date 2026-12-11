@@ -19,5 +19,32 @@ namespace VeterinerKlinigi.Data
         public DbSet<Musaitlik> Musaitlikler { get; set; }
 
         public DbSet<Randevu> Randevular { get; set; }
+
+        public DbSet<EvcilHayvan> EvcilHayvanlar { get; set; }
+
+        public DbSet<AsiKaydi> AsiKayitlari { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder builder)
+        {
+            base.OnModelCreating(builder);
+
+            builder.Entity<Randevu>()
+                .HasOne(r => r.EvcilHayvan)
+                .WithMany()
+                .HasForeignKey(r => r.EvcilHayvanId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Entity<Randevu>()
+                .HasOne(r => r.Veteriner)
+                .WithMany()
+                .HasForeignKey(r => r.VeterinerId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Entity<Randevu>()
+                .HasOne(r => r.Hizmet)
+                .WithMany()
+                .HasForeignKey(r => r.HizmetId)
+                .OnDelete(DeleteBehavior.Restrict);
+        }
     }
 }
