@@ -1,0 +1,105 @@
+﻿@model IEnumerable<VeterinerKlinigi.Models.KlinikCalismaSaati>
+
+@{
+    ViewData["Title"] = "Klinik Çalışma Saatleri";
+
+    string[] gunler = {
+        "Pazar",
+        "Pazartesi",
+        "Salı",
+        "Çarşamba",
+        "Perşembe",
+        "Cuma",
+        "Cumartesi"
+    };
+}
+
+<h1 class="mb-4">Klinik Çalışma Saatleri</h1>
+
+@if (TempData["Basari"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Basari"]
+    </div>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-success">
+        Yeni Çalışma Saati Ekle
+    </a>
+</p>
+
+<div class="table-responsive">
+    <table class="table table-striped table-bordered table-hover">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Gün</th>
+                <th>Açılış Saati</th>
+                <th>Kapanış Saati</th>
+                <th>Durum</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@gunler[(int)item.Gun]</td>
+
+                    <td>
+                        @(item.AcikMi
+                            ? item.AcilisSaati.ToString("HH:mm")
+                            : "-")
+                    </td>
+
+                    <td>
+                        @(item.AcikMi
+                            ? item.KapanisSaati.ToString("HH:mm")
+                            : "-")
+                    </td>
+
+                    <td>
+                        @if (item.AcikMi)
+                        {
+                            <span class="badge bg-success">
+                                Açık
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">
+                                Kapalı
+                            </span>
+                        }
+                    </td>
+
+                    <td>
+                        <a asp-action="Edit"
+                           asp-route-id="@item.Id"
+                           class="btn btn-warning btn-sm">
+                            Düzenle
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-id="@item.Id"
+                           class="btn btn-danger btn-sm">
+                            Sil
+                        </a>
+                    </td>
+                </tr>
+            }
+
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="5" class="text-center">
+                        Henüz çalışma saati tanımlanmamıştır.
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+</div>
