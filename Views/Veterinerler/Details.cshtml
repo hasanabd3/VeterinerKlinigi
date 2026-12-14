@@ -1,0 +1,51 @@
+@model VeterinerKlinigi.Models.Veteriner
+
+@{
+    ViewData["Title"] = "Veteriner Detayları";
+}
+
+<h1 class="mb-4">Veteriner Detayları</h1>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <h4>@Model.AdSoyad</h4>
+    </div>
+
+    <div class="card-body">
+        <dl class="row">
+
+            <dt class="col-sm-3">Ad Soyad</dt>
+            <dd class="col-sm-9">@Model.AdSoyad</dd>
+
+            <dt class="col-sm-3">Uzmanlık Alanı</dt>
+            <dd class="col-sm-9">@Model.UzmanlikAlani</dd>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <dt class="col-sm-3">Telefon</dt>
+                <dd class="col-sm-9">
+                    @(Model.Telefon ?? "Belirtilmemiş")
+                </dd>
+
+                <dt class="col-sm-3">E-posta</dt>
+                <dd class="col-sm-9">
+                    @(Model.Email ?? "Belirtilmemiş")
+                </dd>
+            }
+
+        </dl>
+    </div>
+</div>
+
+@if (User.IsInRole("Admin"))
+{
+    <a asp-action="Edit"
+       asp-route-id="@Model.Id"
+       class="btn btn-warning">
+        Düzenle
+    </a>
+}
+
+<a asp-action="Index" class="btn btn-secondary">
+    Listeye Dön
+</a>

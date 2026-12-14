@@ -7,20 +7,24 @@ namespace VeterinerKlinigi.Models
     {
         public int Id { get; set; }
 
-        [Required]
-        [StringLength(100)]
+        [Display(Name = "Ad Soyad")]
+        [Required(ErrorMessage = "Ad soyad zorunludur.")]
+        [StringLength(100, ErrorMessage = "Ad soyad en fazla 100 karakter olabilir.")]
         public string AdSoyad { get; set; } = string.Empty;
 
-        [Required]
-        [StringLength(200)]
+        [Display(Name = "Uzmanlık Alanı")]
+        [Required(ErrorMessage = "Uzmanlık alanı zorunludur.")]
+        [StringLength(200, ErrorMessage = "Uzmanlık alanı en fazla 200 karakter olabilir.")]
         public string UzmanlikAlani { get; set; } = string.Empty;
 
-        [Phone]
-        [StringLength(20)]
+        [Display(Name = "Telefon")]
+        [Phone(ErrorMessage = "Geçerli bir telefon numarası giriniz.")]
+        [StringLength(20, ErrorMessage = "Telefon numarası en fazla 20 karakter olabilir.")]
         public string? Telefon { get; set; }
 
-        [EmailAddress]
-        [StringLength(100)]
+        [Display(Name = "E-posta")]
+        [EmailAddress(ErrorMessage = "Geçerli bir e-posta adresi giriniz.")]
+        [StringLength(100, ErrorMessage = "E-posta en fazla 100 karakter olabilir.")]
         public string? Email { get; set; }
 
         public string? KullaniciId { get; set; }

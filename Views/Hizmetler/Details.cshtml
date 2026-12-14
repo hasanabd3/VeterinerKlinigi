@@ -1,0 +1,48 @@
+@model VeterinerKlinigi.Models.Hizmet
+
+@{
+    ViewData["Title"] = "Hizmet Detayları";
+}
+
+<h1 class="mb-4">Hizmet Detayları</h1>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <h4>@Model.Ad</h4>
+    </div>
+
+    <div class="card-body">
+        <dl class="row">
+
+            <dt class="col-sm-3">Hizmet Adı</dt>
+            <dd class="col-sm-9">@Model.Ad</dd>
+
+            <dt class="col-sm-3">Açıklama</dt>
+            <dd class="col-sm-9">
+                @(Model.Aciklama ?? "Açıklama bulunmamaktadır.")
+            </dd>
+
+            <dt class="col-sm-3">Süre</dt>
+            <dd class="col-sm-9">@Model.Sure dakika</dd>
+
+            <dt class="col-sm-3">Ücret</dt>
+            <dd class="col-sm-9">
+                @Model.Ucret.ToString("N2") TL
+            </dd>
+
+        </dl>
+    </div>
+</div>
+
+@if (User.IsInRole("Admin"))
+{
+    <a asp-action="Edit"
+       asp-route-id="@Model.Id"
+       class="btn btn-warning">
+        Düzenle
+    </a>
+}
+
+<a asp-action="Index" class="btn btn-secondary">
+    Listeye Dön
+</a>
