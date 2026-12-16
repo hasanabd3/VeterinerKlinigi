@@ -1,0 +1,53 @@
+﻿@model VeterinerKlinigi.Models.MuayeneNotuViewModel
+
+@{
+    ViewData["Title"] = "Muayene Notu Düzenle";
+}
+
+<h2 class="mb-4">Muayene Notu Düzenle</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <form asp-action="Edit" method="post">
+
+            <input type="hidden" asp-for="RandevuId" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="MuayeneNotu"
+                       class="form-label"></label>
+
+                <textarea asp-for="MuayeneNotu"
+                          class="form-control"
+                          rows="8"
+                          maxlength="2000"
+                          placeholder="Muayene notunu yazınız...">
+                </textarea>
+
+                <span asp-validation-for="MuayeneNotu"
+                      class="text-danger"></span>
+
+                <small class="text-muted">
+                    En fazla 2000 karakter yazabilirsiniz.
+                </small>
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Kaydet
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Geri Dön
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
