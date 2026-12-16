@@ -107,6 +107,135 @@ namespace VeterinerKlinigi.Controllers
             await VeterinerleriYukle(musaitlik.VeterinerId);
             return View(musaitlik);
         }
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id)
+        {
+            var musaitlik = await _context.Musaitlikler.FindAsync(id);
+
+            if (musaitlik == null)
+                return NotFound();
+
+            await VeterinerleriYukle(musaitlik.VeterinerId);
+
+            return View(musaitlik);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(
+            int id,
+            [Bind("Id,VeterinerId,Gun,BaslangicSaati,BitisSaati")]
+    Musaitlik musaitlik)
+        {
+            if (id != musaitlik.Id)
+                return NotFound();
+
+            var mevcut = await _context.Musaitlikler.FindAsync(id);
+
+            if (mevcut == null)
+                return NotFound();
+
+            ModelState.Remove("Veteriner");
+
+            if (!Enum.IsDefined(musaitlik.Gun))
+            {
+                ModelState.AddModelError("Gun",
+                    "Geçerli bir gün seçiniz.");
+            }
+
+            if (musaitlik.BitisSaati <= musaitlik.BaslangicSaati)
+            {
+                ModelState.AddModelError("BitisSaati",
+                    "Bitiş saati başlangıç saatinden sonra olmalıdır.");
+            }
+
+            if (!await _context.Veterinerler
+                .AnyAsync(v => v.Id == musaitlik.VeterinerId))
+            {
+                ModelState.AddModelError("VeterinerId",
+                    "Geçerli bir veteriner seçiniz.");
+            }
+
+            var klinikSaati = await _context.KlinikCalismaSaatleri
+                .FirstOrDefaultAsync(k => k.Gun == musaitlik.Gun);
+
+            if (klinikSaati == null || !klinikSaati.AcikMi)
+            {
+                ModelState.AddModelError("Gun",
+                    "Klinik seçilen gün kapalıdır.");
+            }
+            else if (
+                musaitlik.BaslangicSaati < klinikSaati.AcilisSaati ||
+                musaitlik.BitisSaati > klinikSaati.KapanisSaati)
+            {
+                ModelState.AddModelError("",
+                    "Müsaitlik saatleri klinik çalışma saatleri içinde olmalıdır.");
+            }
+
+            bool cakismaVarMi = await _context.Musaitlikler
+                .AnyAsync(m =>
+                    m.Id != musaitlik.Id &&
+                    m.VeterinerId == musaitlik.VeterinerId &&
+                    m.Gun == musaitlik.Gun &&
+                    m.BaslangicSaati < musaitlik.BitisSaati &&
+                    m.BitisSaati > musaitlik.BaslangicSaati);
+
+            if (cakismaVarMi)
+            {
+                ModelState.AddModelError("",
+                    "Bu saat aralığında başka bir müsaitlik kaydı bulunmaktadır.");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                await VeterinerleriYukle(musaitlik.VeterinerId);
+                return View(musaitlik);
+            }
+
+            mevcut.VeterinerId = musaitlik.VeterinerId;
+            mevcut.Gun = musaitlik.Gun;
+            mevcut.BaslangicSaati = musaitlik.BaslangicSaati;
+            mevcut.BitisSaati = musaitlik.BitisSaati;
+
+            await _context.SaveChangesAsync();
+
+            TempData["Basari"] =
+                "Veteriner müsaitliği başarıyla güncellendi.";
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var musaitlik = await _context.Musaitlikler
+                .Include(m => m.Veteriner)
+                .FirstOrDefaultAsync(m => m.Id == id);
+
+            if (musaitlik == null)
+                return NotFound();
+
+            return View(musaitlik);
+        }
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            var musaitlik = await _context.Musaitlikler.FindAsync(id);
+
+            if (musaitlik == null)
+                return NotFound();
+
+            _context.Musaitlikler.Remove(musaitlik);
+
+            await _context.SaveChangesAsync();
+
+            TempData["Basari"] =
+                "Veteriner müsaitliği başarıyla silindi.";
+
+            return RedirectToAction(nameof(Index));
+        }
 
         private async Task VeterinerleriYukle(int? seciliId = null)
         {
