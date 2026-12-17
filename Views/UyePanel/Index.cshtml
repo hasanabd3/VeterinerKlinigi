@@ -4,136 +4,199 @@
     ViewData["Title"] = "Üye Paneli";
 }
 
-<h2 class="mb-3">Üye Paneli</h2>
+<section class="dashboard-welcome">
 
-<p class="text-muted">
-    Hoş geldiniz, @User.Identity?.Name
-</p>
+    <h1>Hoş geldiniz! 🐾</h1>
 
-<div class="row g-3 mb-4">
+    <p>@User.Identity?.Name</p>
 
-    <div class="col-md-4">
-        <div class="card border-success h-100">
-            <div class="card-body">
-                <h5 class="text-success">Hayvanlarım</h5>
-                <h2>@Model.HayvanSayisi</h2>
-                <p>Kayıtlı evcil hayvan</p>
+    <p>
+        Evcil hayvanlarınızın sağlık kayıtlarını
+        ve yaklaşan aşılarını buradan takip edebilirsiniz.
+    </p>
 
-                <a asp-controller="EvcilHayvan"
-                   asp-action="Index"
-                   class="btn btn-outline-success">
-                    Hayvanlarımı Görüntüle
-                </a>
-            </div>
-        </div>
-    </div>
+</section>
 
-    <div class="col-md-4">
-        <div class="card border-primary h-100">
-            <div class="card-body">
-                <h5 class="text-primary">Aşı Kayıtlarım</h5>
-                <h2>@Model.AsiSayisi</h2>
-                <p>Toplam aşı kaydı</p>
+<div class="dashboard-stats">
 
-                <a asp-controller="AsiKaydi"
-                   asp-action="Index"
-                   class="btn btn-outline-primary">
-                    Aşılarımı Görüntüle
-                </a>
-            </div>
-        </div>
-    </div>
+    <a asp-controller="EvcilHayvan"
+       asp-action="Index"
+       class="dashboard-stat">
 
-    <div class="col-md-4">
-        <div class="card border-warning h-100">
-            <div class="card-body">
-                <h5 class="text-warning">Yaklaşan Aşılar</h5>
-                <h2>@Model.YaklasanAsiSayisi</h2>
-                <p>Önümüzdeki 30 gün</p>
+        <span class="stat-icon">🐾</span>
+        <h3>@Model.HayvanSayisi</h3>
+        <h5>Hayvanlarım</h5>
+        <p>Kayıtlı evcil hayvan</p>
 
-                <a asp-controller="AsiKaydi"
-                   asp-action="YaklasanAsilar"
-                   class="btn btn-outline-warning">
-                    Yaklaşan Aşılarım
-                </a>
-            </div>
-        </div>
-    </div>
+    </a>
+
+    <a asp-controller="AsiKaydi"
+       asp-action="Index"
+       class="dashboard-stat">
+
+        <span class="stat-icon">💉</span>
+        <h3>@Model.AsiSayisi</h3>
+        <h5>Aşı Kayıtlarım</h5>
+        <p>Toplam aşı kaydı</p>
+
+    </a>
+
+    <a asp-controller="AsiKaydi"
+       asp-action="YaklasanAsilar"
+       class="dashboard-stat">
+
+        <span class="stat-icon">📅</span>
+        <h3>@Model.YaklasanAsiSayisi</h3>
+        <h5>Yaklaşan Aşılar</h5>
+        <p>Önümüzdeki 30 gün</p>
+
+    </a>
 
 </div>
 
-<h4 class="mb-3">Hayvanlarım</h4>
+<section class="dashboard-section">
 
-@if (!Model.Hayvanlar.Any())
-{
-    <div class="alert alert-info">
-        Henüz kayıtlı hayvanınız bulunmamaktadır.
+    <div class="dashboard-section-header">
+
+        <h2>Hayvanlarım</h2>
+
+        <a asp-controller="EvcilHayvan"
+           asp-action="Create"
+           class="clinic-btn-primary">
+
+            + Hayvan Ekle
+
+        </a>
+
     </div>
-}
-else
-{
-    <div class="row g-3 mb-4">
-        @foreach (var hayvan in Model.Hayvanlar)
-        {
-            <div class="col-md-4">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <h5>@hayvan.Ad</h5>
 
-                        <p>Tür: @hayvan.Tur</p>
-                        <p>Irk: @hayvan.Irk</p>
-                        <p>Kilo: @hayvan.Kilo kg</p>
+    @if (!Model.Hayvanlar.Any())
+    {
+        <div class="alert alert-info">
+            Henüz kayıtlı hayvanınız bulunmamaktadır.
+        </div>
+    }
+    else
+    {
+        <div class="dashboard-pets">
 
-                        <a asp-controller="EvcilHayvan"
-                           asp-action="Details"
-                           asp-route-id="@hayvan.Id"
-                           class="btn btn-info btn-sm">
-                            Detay
-                        </a>
+            @foreach (var hayvan in Model.Hayvanlar)
+            {
+                <article class="dashboard-pet">
+
+                    <div class="pet-avatar">
+                        🐾
                     </div>
-                </div>
-            </div>
-        }
+
+                    <h3>@hayvan.Ad</h3>
+
+                    <div class="pet-info">
+
+                        <p><strong>Tür:</strong> @hayvan.Tur</p>
+                        <p><strong>Irk:</strong> @hayvan.Irk</p>
+                        <p><strong>Kilo:</strong> @hayvan.Kilo kg</p>
+
+                    </div>
+
+                    <a asp-controller="EvcilHayvan"
+                       asp-action="Details"
+                       asp-route-id="@hayvan.Id"
+                       class="clinic-btn-secondary">
+
+                        Detayları Gör
+
+                    </a>
+
+                </article>
+            }
+
+        </div>
+    }
+
+</section>
+
+<section class="dashboard-section">
+
+    <div class="dashboard-section-header">
+        <h2>Yaklaşan Aşılarım</h2>
     </div>
-}
 
-<h4 class="mb-3 mt-4">Yaklaşan Aşılarım</h4>
+    @if (!Model.YaklasanAsilar.Any())
+    {
+        <div class="alert alert-success">
+            Yaklaşan aşı kaydınız bulunmamaktadır.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive dashboard-table">
 
-@if (!Model.YaklasanAsilar.Any())
-{
-    <div class="alert alert-success">
-        Yaklaşan aşı kaydınız bulunmamaktadır.
-    </div>
-}
-else
-{
-    <div class="table-responsive">
-        <table class="table table-bordered table-hover">
-            <thead class="table-light">
-                <tr>
-                    <th>Hayvan Adı</th>
-                    <th>Aşı Adı</th>
-                    <th>Sonraki Doz Tarihi</th>
-                    <th>Kalan Gün</th>
-                </tr>
-            </thead>
+            <table class="table table-hover align-middle">
 
-            <tbody>
-                @foreach (var asi in Model.YaklasanAsilar)
-                {
+                <thead>
                     <tr>
-                        <td>@asi.EvcilHayvan?.Ad</td>
-                        <td>@asi.AsiAdi</td>
-                        <td>
-                            @asi.SonrakiDozTarihi.ToString("dd.MM.yyyy")
-                        </td>
-                        <td>
-                            @((asi.SonrakiDozTarihi.Date -
-                                DateTime.Today).Days) gün
-                        </td>
+                        <th>Hayvan Adı</th>
+                        <th>Aşı Adı</th>
+                        <th>Sonraki Doz Tarihi</th>
+                        <th>Kalan Gün</th>
                     </tr>
-                }
-            </tbody>
-        </table>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var asi in Model.YaklasanAsilar)
+                    {
+                        var kalanGun = (asi.SonrakiDozTarihi.Date -
+                                        DateTime.Today).Days;
+
+                        <tr>
+                            <td>@asi.EvcilHayvan?.Ad</td>
+                            <td>@asi.AsiAdi</td>
+                            <td>
+                                @asi.SonrakiDozTarihi.ToString("dd.MM.yyyy")
+                            </td>
+                            <td>
+                                <span class="badge rounded-pill @(kalanGun <= 7 ? "bg-warning text-dark" : "bg-success")">
+                                    @kalanGun gün
+                                </span>
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+</section>
+
+<section class="dashboard-section">
+
+    <div class="dashboard-section-header">
+
+        <h2>Muayene Notlarım</h2>
+
     </div>
-}
+
+    <div class="dashboard-notes">
+
+        <span class="stat-icon">📋</span>
+
+        <p>
+            Veteriner hekiminizin eklediği muayene
+            notlarını ve sağlık geçmişini inceleyin.
+        </p>
+
+        <a asp-controller="MuayeneNotu"
+           asp-action="Index"
+           class="clinic-btn-primary">
+
+            Muayene Notlarımı Görüntüle
+
+        </a>
+
+    </div>
+
+</section>

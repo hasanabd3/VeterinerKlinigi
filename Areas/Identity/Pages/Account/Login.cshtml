@@ -1,0 +1,103 @@
+﻿@page
+@model VeterinerKlinigi.Areas.Identity.Pages.Account.LoginModel
+
+@{
+    ViewData["Title"] = "Giriş Yap";
+}
+
+<div class="auth-wrapper">
+
+    <div class="auth-card">
+
+        <div class="auth-heading">
+
+            <div class="auth-icon">🐾</div>
+
+            <h1>Giriş Yap</h1>
+
+            <p>Veteriner Kliniği hesabınıza giriş yapın.</p>
+
+        </div>
+
+        <form method="post"
+              asp-route-returnUrl="@Model.ReturnUrl">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+
+                <label asp-for="Input.Email"
+                       class="form-label"></label>
+
+                <input asp-for="Input.Email"
+                       class="form-control"
+                       autocomplete="username"
+                       placeholder="E-posta adresiniz" />
+
+                <span asp-validation-for="Input.Email"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label asp-for="Input.Password"
+                       class="form-label"></label>
+
+                <input asp-for="Input.Password"
+                       class="form-control"
+                       autocomplete="current-password"
+                       placeholder="Şifreniz" />
+
+                <span asp-validation-for="Input.Password"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="form-check mb-4">
+
+                <input asp-for="Input.RememberMe"
+                       class="form-check-input" />
+
+                <label asp-for="Input.RememberMe"
+                       class="form-check-label"></label>
+
+            </div>
+
+            <button type="submit"
+                    class="clinic-btn-primary w-100">
+
+                Giriş Yap
+
+            </button>
+
+        </form>
+
+        <div class="auth-links">
+
+            <a asp-page="./ForgotPassword">
+                Şifremi unuttum
+            </a>
+
+            <hr />
+
+            <p>Henüz hesabınız yok mu?</p>
+
+            <a asp-page="./Register"
+               asp-route-returnUrl="@Model.ReturnUrl"
+               class="clinic-btn-secondary w-100">
+
+                Kayıt Ol
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

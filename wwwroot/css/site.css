@@ -29,3 +29,648 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+/* Veteriner Kliniği - Ana Sayfa */
+
+.clinic-hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    background-color: #eaf7f3;
+    border-radius: 24px;
+    overflow: hidden;
+    min-height: 430px;
+    margin: 30px 0;
+}
+
+.hero-content {
+    padding: 50px;
+}
+
+    .hero-content h1 {
+        font-size: clamp(34px, 4vw, 48px);
+        font-weight: 800;
+        color: #115e59;
+        line-height: 1.2;
+        margin-bottom: 24px;
+    }
+
+    .hero-content p {
+        color: #526764;
+        font-size: 18px;
+        line-height: 1.8;
+        margin-bottom: 28px;
+    }
+
+.hero-image {
+    min-height: 430px;
+    height: 100%;
+    background-color: #cce8df;
+    background-image: url('../images/veteriner-hero.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.clinic-btn-primary,
+.clinic-btn-secondary {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.clinic-btn-primary {
+    background-color: #0f766e;
+    color: white;
+}
+
+    .clinic-btn-primary:hover {
+        background-color: #115e59;
+        color: white;
+    }
+
+.clinic-btn-secondary {
+    color: #0f766e;
+    border: 2px solid #0f766e;
+}
+
+    .clinic-btn-secondary:hover {
+        background-color: #d1fae5;
+        color: #115e59;
+    }
+
+.clinic-section {
+    padding: 35px 0 50px;
+}
+
+    .clinic-section h2 {
+        text-align: center;
+        color: #115e59;
+        font-weight: 700;
+        margin-bottom: 35px;
+    }
+
+.clinic-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.clinic-card {
+    display: block;
+    padding: 30px;
+    border: 1px solid #dce9e5;
+    border-radius: 16px;
+    background-color: white;
+    text-align: center;
+    text-decoration: none;
+    color: #25413d;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+    .clinic-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(15, 118, 110, 0.12);
+        color: #115e59;
+    }
+
+.clinic-card-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.clinic-card h3 {
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.clinic-card p {
+    color: #64748b;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Mobil uyumluluk */
+
+@media (max-width: 992px) {
+    .clinic-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .clinic-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content {
+        padding: 30px;
+    }
+
+    .hero-image {
+        min-height: 260px;
+    }
+
+    .clinic-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Genel site tasarımı */
+
+body {
+    background-color: #f7faf9;
+    color: #263e3a;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Üst menü */
+
+.clinic-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e0ebe7;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+}
+
+.clinic-navbar {
+    padding: 15px 0;
+}
+
+    .clinic-navbar .clinic-brand {
+        color: #115e59;
+        font-size: 23px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+.brand-icon {
+    background-color: #e0f2ed;
+    border-radius: 12px;
+    padding: 8px;
+    font-size: 25px;
+}
+
+.clinic-navbar .nav-link {
+    color: #405955 !important;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 12px !important;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+}
+
+    .clinic-navbar .nav-link:hover {
+        color: #0f766e !important;
+        background-color: #eaf7f3;
+    }
+
+/* Ana içerik */
+
+.clinic-main {
+    flex: 1;
+    padding-top: 25px;
+    padding-bottom: 35px;
+}
+
+/* Alt bilgi */
+
+.clinic-footer {
+    background-color: #115e59;
+    color: #ffffff;
+    padding: 22px 0;
+    margin-top: auto;
+}
+
+.clinic-footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.clinic-footer a {
+    color: #d1fae5;
+    text-decoration: none;
+}
+
+    .clinic-footer a:hover {
+        color: #ffffff;
+        text-decoration: underline;
+    }
+
+/* Mobil menü */
+
+@media (max-width: 1199px) {
+    .clinic-navbar .navbar-collapse {
+        padding-top: 15px;
+    }
+
+    .clinic-navbar .nav-link {
+        margin-bottom: 4px;
+    }
+}
+
+@media (max-width: 576px) {
+    .clinic-navbar .clinic-brand {
+        font-size: 18px;
+    }
+
+    .clinic-footer-content {
+        justify-content: center;
+        text-align: center;
+    }
+}
+@media (max-width: 768px) {
+    .hero-image {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 4 / 3;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .clinic-hero {
+        margin-top: 10px;
+    }
+
+    .clinic-card {
+        padding: 22px;
+    }
+}
+/* Üye Paneli */
+
+.dashboard-welcome {
+    background: linear-gradient(135deg, #115e59, #0d9488);
+    color: white;
+    border-radius: 20px;
+    padding: 35px;
+    margin-bottom: 28px;
+    overflow-wrap: anywhere;
+}
+
+    .dashboard-welcome h1 {
+        font-size: 32px;
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .dashboard-welcome p {
+        margin-bottom: 8px;
+        color: #e0f2ed;
+    }
+
+/* İstatistik kartları */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.dashboard-stat {
+    background-color: white;
+    border: 1px solid #dce9e5;
+    border-radius: 16px;
+    padding: 25px;
+    text-decoration: none;
+    color: #25413d;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+    .dashboard-stat:hover {
+        transform: translateY(-4px);
+        color: #115e59;
+        box-shadow: 0 8px 20px rgba(15, 118, 110, 0.12);
+    }
+
+.stat-icon {
+    display: inline-block;
+    background-color: #eaf7f3;
+    padding: 12px;
+    border-radius: 14px;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.dashboard-stat h3 {
+    font-size: 36px;
+    font-weight: 800;
+    color: #115e59;
+}
+
+.dashboard-stat h5 {
+    font-weight: 700;
+}
+
+.dashboard-stat p {
+    color: #64748b;
+    margin-bottom: 0;
+}
+
+/* Panel bölümleri */
+
+.dashboard-section {
+    background-color: white;
+    border: 1px solid #e0ebe7;
+    border-radius: 18px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.dashboard-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+    .dashboard-section-header h2 {
+        font-size: 24px;
+        color: #115e59;
+        font-weight: 700;
+        margin: 0;
+    }
+
+/* Evcil hayvan kartları */
+
+.dashboard-pets {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.dashboard-pet {
+    border-radius: 15px;
+    border: 1px solid #dce9e5;
+    padding: 25px;
+    background-color: #f7faf9;
+}
+
+.pet-avatar {
+    background-color: #d9f0e8;
+    border-radius: 50%;
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.dashboard-pet h3 {
+    font-size: 23px;
+    font-weight: 700;
+    color: #115e59;
+}
+
+.pet-info {
+    margin: 15px 0;
+}
+
+    .pet-info p {
+        margin-bottom: 8px;
+    }
+
+/* Aşı tablosu */
+
+.dashboard-table {
+    border: 1px solid #e0ebe7;
+    border-radius: 12px;
+}
+
+    .dashboard-table table {
+        margin-bottom: 0;
+    }
+
+    .dashboard-table thead th {
+        background-color: #eaf7f3;
+        color: #115e59;
+        padding: 15px;
+    }
+
+    .dashboard-table td {
+        padding: 15px;
+    }
+
+/* Muayene notları */
+
+.dashboard-notes {
+    background-color: #f0f9f6;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+/* Mobil uyumluluk */
+
+@media (max-width: 992px) {
+    .dashboard-stats,
+    .dashboard-pets {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .dashboard-stats,
+    .dashboard-pets {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-welcome,
+    .dashboard-section {
+        padding: 20px;
+    }
+
+        .dashboard-welcome h1 {
+            font-size: 25px;
+        }
+}
+/* Genel sayfa başlıkları */
+
+.clinic-main h2 {
+    color: #115e59;
+    font-weight: 700;
+}
+
+/* Tablolar */
+
+.clinic-main .table {
+    background-color: white;
+    border-color: #dce9e5;
+    vertical-align: middle;
+}
+
+    .clinic-main .table thead th {
+        background-color: #115e59;
+        color: white;
+        padding: 14px;
+    }
+
+    .clinic-main .table tbody td {
+        padding: 14px;
+    }
+
+.clinic-main .table-hover tbody tr:hover {
+    background-color: #eaf7f3;
+}
+
+/* Butonlar */
+
+.clinic-main .btn {
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.clinic-main .btn-primary {
+    background-color: #0f766e;
+    border-color: #0f766e;
+}
+
+    .clinic-main .btn-primary:hover {
+        background-color: #115e59;
+        border-color: #115e59;
+    }
+
+/* Form alanları */
+
+.clinic-main .form-control,
+.clinic-main .form-select {
+    border-radius: 10px;
+    padding: 12px;
+    border-color: #cddfd9;
+}
+
+    .clinic-main .form-control:focus,
+    .clinic-main .form-select:focus {
+        border-color: #0d9488;
+        box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+    }
+
+.clinic-main .form-label,
+.clinic-main .control-label {
+    font-weight: 600;
+    color: #405955;
+}
+
+/* Kartlar ve uyarılar */
+
+.clinic-main .card {
+    border: 1px solid #dce9e5;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.clinic-main .alert {
+    border-radius: 10px;
+}
+/* Giriş ve kayıt ekranları */
+
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 65vh;
+    padding: 30px 0;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    background-color: white;
+    border: 1px solid #dce9e5;
+    border-radius: 24px;
+    padding: 35px;
+    box-shadow: 0 10px 35px rgba(15, 118, 110, 0.08);
+}
+
+.auth-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 75px;
+    height: 75px;
+    background-color: #e0f2ed;
+    border-radius: 20px;
+    font-size: 35px;
+    margin-bottom: 18px;
+}
+
+.auth-heading h1 {
+    color: #115e59;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.auth-heading p {
+    color: #64748b;
+    font-size: 15px;
+}
+
+.auth-card .form-control {
+    min-height: 48px;
+}
+
+.auth-card button {
+    border: none;
+}
+
+.auth-card .form-check-input:checked {
+    background-color: #0f766e;
+    border-color: #0f766e;
+}
+
+.auth-links {
+    text-align: center;
+    margin-top: 22px;
+}
+
+    .auth-links a {
+        color: #0f766e;
+    }
+
+    .auth-links hr {
+        border-color: #cbded8;
+        margin: 24px 0;
+    }
+
+    .auth-links p {
+        color: #64748b;
+    }
+
+@media (max-width: 576px) {
+    .auth-card {
+        padding: 25px;
+        border-radius: 18px;
+    }
+
+    .auth-wrapper {
+        padding: 15px 0;
+    }
+}
