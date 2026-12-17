@@ -1,0 +1,185 @@
+﻿@using VeterinerKlinigi.Models
+@model IEnumerable<VeterinerKlinigi.Models.Randevu>
+
+@{
+    ViewData["Title"] = "Randevular";
+
+    bool yonetebilir =
+        User.IsInRole("Admin") ||
+        User.IsInRole("Veteriner");
+}
+
+<h1 class="mb-4">Randevular</h1>
+
+@if (TempData["Basari"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Basari"]
+    </div>
+}
+
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Hata"]
+    </div>
+}
+
+@if (User.IsInRole("Üye"))
+{
+    <div class="mb-3">
+        <a asp-action="Create" class="btn btn-success">
+            Yeni Randevu Oluştur
+        </a>
+    </div>
+}
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Evcil Hayvan</th>
+                <th>Veteriner</th>
+                <th>Hizmet</th>
+                <th>Tarih ve Saat</th>
+                <th>Süre</th>
+                <th>Ücret</th>
+                <th>Durum</th>
+
+                @if (yonetebilir)
+                {
+                    <th>İşlemler</th>
+                }
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.EvcilHayvan.Ad</td>
+                    <td>@item.Veteriner.AdSoyad</td>
+                    <td>@item.Hizmet.Ad</td>
+
+                    <td>
+                        @item.TarihSaat.ToString("dd.MM.yyyy HH:mm")
+                    </td>
+
+                    <td>@item.Sure dk.</td>
+
+                    <td>@item.Ucret.ToString("N2") TL</td>
+
+                    <td>
+                        @switch (item.Durum)
+                        {
+                            case RandevuDurumu.Bekliyor:
+
+                                <span class="badge bg-warning text-dark">
+                                    Bekliyor
+                                </span>
+                                break;
+
+                            case RandevuDurumu.Onaylandi:
+
+                                <span class="badge bg-success">
+                                    Onaylandı
+                                </span>
+                                break;
+
+                            case RandevuDurumu.Reddedildi:
+
+                                <span class="badge bg-danger">
+                                    Reddedildi
+                                </span>
+                                break;
+
+                            case RandevuDurumu.Tamamlandi:
+
+                                <span class="badge bg-primary">
+                                    Tamamlandı
+                                </span>
+                                break;
+                        }
+                    </td>
+
+                    @if (yonetebilir)
+                    {
+                        <td>
+                            @if (item.Durum == RandevuDurumu.Bekliyor)
+                            {
+                                @if (item.TarihSaat > DateTime.Now)
+                                {
+                                    <form asp-action="Onayla"
+                                          method="post"
+                                          class="d-inline">
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@item.Id" />
+
+                                        <button type="submit"
+                                                class="btn btn-success btn-sm">
+                                            Onayla
+                                        </button>
+                                    </form>
+                                }
+
+                                <form asp-action="Reddet"
+                                      method="post"
+                                      class="d-inline">
+
+                                    <input type="hidden"
+                                           name="id"
+                                           value="@item.Id" />
+
+                                    <button type="submit"
+                                            class="btn btn-danger btn-sm"
+                                            onclick="return confirm('Randevu reddedilsin mi?')">
+                                        Reddet
+                                    </button>
+                                </form>
+                            }
+                            else if (
+                                item.Durum == RandevuDurumu.Onaylandi &&
+                                item.TarihSaat.AddMinutes(item.Sure) <= DateTime.Now)
+                            {
+                                <form asp-action="Tamamla"
+                                      method="post"
+                                      class="d-inline">
+
+                                    <input type="hidden"
+                                           name="id"
+                                           value="@item.Id" />
+
+                                    <button type="submit"
+                                            class="btn btn-primary btn-sm">
+                                        Tamamla
+                                    </button>
+                                </form>
+                            }
+                            else
+                            {
+                                <span class="text-muted">-</span>
+                            }
+                        </td>
+                    }
+
+                </tr>
+            }
+
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="@(yonetebilir ? 8 : 7)"
+                        class="text-center">
+
+                        Henüz randevu kaydı bulunmamaktadır.
+
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+    </table>
+</div>

@@ -1,0 +1,182 @@
+﻿@{
+    ViewData["Title"] = "Yeni Randevu Oluştur";
+}
+
+<h1 class="mb-4">Yeni Randevu Oluştur</h1>
+
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Hata"]
+    </div>
+}
+
+<div class="row">
+    <div class="col-md-7">
+
+        <form asp-action="Create" method="post">
+
+            <div class="mb-3">
+                <label class="form-label">Evcil Hayvan</label>
+
+                <select name="evcilHayvanId"
+                        asp-items="ViewBag.Hayvanlar"
+                        class="form-select"
+                        required>
+                    <option value="">Hayvan seçiniz</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Hizmet</label>
+
+                <select name="hizmetId"
+                        id="hizmetId"
+                        asp-items="ViewBag.Hizmetler"
+                        class="form-select"
+                        required>
+                    <option value="">Hizmet seçiniz</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Veteriner</label>
+
+                <select name="veterinerId"
+                        id="veterinerId"
+                        asp-items="ViewBag.Veterinerler"
+                        class="form-select"
+                        required>
+                    <option value="">Veteriner seçiniz</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Randevu Tarihi</label>
+
+                <input type="date"
+                       id="tarih"
+                       class="form-control"
+                       min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                       required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Uygun Saatler</label>
+
+                <select name="tarihSaat"
+                        id="tarihSaat"
+                        class="form-select"
+                        required
+                        disabled>
+                    <option value="">Önce randevu bilgilerini seçiniz</option>
+                </select>
+
+                <small id="saatMesaji" class="text-muted"></small>
+            </div>
+
+            <button type="submit"
+                    id="kaydetBtn"
+                    class="btn btn-success"
+                    disabled>
+                Randevu Oluştur
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Vazgeç
+            </a>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const veteriner = document.getElementById("veterinerId");
+        const hizmet = document.getElementById("hizmetId");
+        const tarih = document.getElementById("tarih");
+        const saatler = document.getElementById("tarihSaat");
+        const mesaj = document.getElementById("saatMesaji");
+        const kaydetBtn = document.getElementById("kaydetBtn");
+
+        let istekNo = 0;
+
+        async function uygunSaatleriGetir() {
+
+            const mevcutIstek = ++istekNo;
+
+            saatler.innerHTML =
+                '<option value="">Saat seçiniz</option>';
+
+            saatler.disabled = true;
+            kaydetBtn.disabled = true;
+            mesaj.textContent = "";
+
+            if (!veteriner.value ||
+                !hizmet.value ||
+                !tarih.value) {
+                return;
+            }
+
+            mesaj.textContent = "Uygun saatler yükleniyor...";
+
+            const parametreler = new URLSearchParams({
+                veterinerId: veteriner.value,
+                hizmetId: hizmet.value,
+                tarih: tarih.value
+            });
+
+            try {
+                const response = await fetch(
+                    '@Url.Action("UygunSaatler", "Randevular")'
+                    + '?' + parametreler.toString()
+                );
+
+                if (!response.ok) {
+                    throw new Error("Saatler alınamadı.");
+                }
+
+                const data = await response.json();
+
+                if (mevcutIstek !== istekNo)
+                    return;
+
+                if (data.length === 0) {
+                    mesaj.textContent =
+                        "Seçilen tarih için uygun saat bulunamadı.";
+                    return;
+                }
+
+                data.forEach(item => {
+                    const option = document.createElement("option");
+
+                    option.value = item.value;
+                    option.textContent = item.text;
+
+                    saatler.appendChild(option);
+                });
+
+                saatler.disabled = false;
+
+                mesaj.textContent =
+                    data.length + " uygun saat bulundu.";
+
+            } catch (error) {
+
+                if (mevcutIstek !== istekNo)
+                    return;
+
+                mesaj.textContent =
+                    "Uygun saatler yüklenirken hata oluştu.";
+            }
+        }
+
+        veteriner.addEventListener("change", uygunSaatleriGetir);
+        hizmet.addEventListener("change", uygunSaatleriGetir);
+        tarih.addEventListener("change", uygunSaatleriGetir);
+
+        saatler.addEventListener("change", function() {
+            kaydetBtn.disabled = !saatler.value;
+        });
+    </script>
+}

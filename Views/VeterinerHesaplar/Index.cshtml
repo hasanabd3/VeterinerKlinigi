@@ -1,0 +1,75 @@
+﻿@model IEnumerable<VeterinerKlinigi.Models.Veteriner>
+
+@{
+    ViewData["Title"] = "Veteriner Hesapları";
+}
+
+<h1 class="mb-4">Veteriner Hesap Eşleştirme</h1>
+
+@if (TempData["Basari"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Basari"]
+    </div>
+}
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Ad Soyad</th>
+                <th>Uzmanlık Alanı</th>
+                <th>Kullanıcı Hesabı</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.AdSoyad</td>
+                    <td>@item.UzmanlikAlani</td>
+
+                    <td>
+                        @if (item.Kullanici != null)
+                        {
+                            <span class="badge bg-success">
+                                @item.Kullanici.Email
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">
+                                Hesap bağlı değil
+                            </span>
+                        }
+                    </td>
+
+                    <td>
+                        <a asp-action="Edit"
+                           asp-route-id="@item.Id"
+                           class="btn btn-primary btn-sm">
+                            Hesap Eşleştir
+                        </a>
+                    </td>
+                </tr>
+            }
+
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="4" class="text-center">
+                        Henüz veteriner kaydı bulunmamaktadır.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<a asp-controller="Veterinerler"
+   asp-action="Index"
+   class="btn btn-secondary">
+    Veteriner Listesine Dön
+</a>

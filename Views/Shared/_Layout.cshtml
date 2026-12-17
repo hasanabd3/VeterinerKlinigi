@@ -65,7 +65,23 @@
                                 Veterinerler
                             </a>
                         </li>
+                        @if (User.IsInRole("Admin") ||
+     User.IsInRole("Veteriner") ||
+     User.IsInRole("Üye"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark"
+                                   asp-area=""
+                                   asp-controller="Randevular"
+                                   asp-action="Index">
 
+                                    @(User.IsInRole("Üye")
+                                        ? "Randevularım"
+                                        : "Randevular")
+
+                                </a>
+                            </li>
+                        }
                         @if (User.IsInRole("Üye"))
                         {
                             <li class="nav-item">
@@ -132,6 +148,17 @@
                                 Gizlilik
                             </a>
                         </li>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark"
+                                   asp-area=""
+                                   asp-controller="Kullanicilar"
+                                   asp-action="Index">
+                                    Kullanıcı Yönetimi
+                                </a>
+                            </li>
+                        }
 
                     </ul>
 
