@@ -54,5 +54,5 @@ app.MapControllerRoute(
 
 app.MapRazorPages()
    .WithStaticAssets();
-
+app.MapControllers();
 app.Run();
