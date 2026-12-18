@@ -33,8 +33,8 @@ builder.Services.AddScoped<RandevuService>();
 // MCP entegrasyonu
 builder.Services.AddMcpServer()
     .WithHttpTransport()
-    .WithTools<AsiMcpTools>();
-
+    .WithTools<AsiMcpTools>()
+    .WithTools<RandevuMcpTools>();
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
