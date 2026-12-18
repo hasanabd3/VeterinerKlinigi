@@ -1,4 +1,5 @@
-﻿@model VeterinerKlinigi.Models.UyePanelViewModel
+﻿@using VeterinerKlinigi.Models
+@model VeterinerKlinigi.Models.UyePanelViewModel
 
 @{
     ViewData["Title"] = "Üye Paneli";
@@ -11,8 +12,9 @@
     <p>@User.Identity?.Name</p>
 
     <p>
-        Evcil hayvanlarınızın sağlık kayıtlarını
-        ve yaklaşan aşılarını buradan takip edebilirsiniz.
+        Evcil hayvanlarınızın sağlık kayıtlarını,
+        randevularını ve yaklaşan aşılarını buradan
+        takip edebilirsiniz.
     </p>
 
 </section>
@@ -52,6 +54,27 @@
 
     </a>
 
+    <a asp-controller="Randevular"
+       asp-action="Index"
+       class="dashboard-stat">
+
+        <span class="stat-icon">📋</span>
+        <h3>@Model.RandevuSayisi</h3>
+        <h5>Randevularım</h5>
+        <p>Toplam randevu kaydı</p>
+
+    </a>
+
+    <a href="#yaklasan-randevular"
+       class="dashboard-stat">
+
+        <span class="stat-icon">🕒</span>
+        <h3>@Model.YaklasanRandevuSayisi</h3>
+        <h5>Yaklaşan Randevular</h5>
+        <p>Bekleyen ve onaylanan randevular</p>
+
+    </a>
+
 </div>
 
 <section class="dashboard-section">
@@ -63,9 +86,7 @@
         <a asp-controller="EvcilHayvan"
            asp-action="Create"
            class="clinic-btn-primary">
-
             + Hayvan Ekle
-
         </a>
 
     </div>
@@ -115,6 +136,109 @@
 
 </section>
 
+<section class="dashboard-section"
+         id="yaklasan-randevular">
+
+    <div class="dashboard-section-header">
+
+        <h2>Yaklaşan Randevularım</h2>
+
+        <div class="d-flex flex-wrap gap-2">
+
+            <a asp-controller="Randevular"
+               asp-action="Create"
+               class="clinic-btn-primary">
+
+                + Yeni Randevu
+
+            </a>
+
+            <a asp-controller="Randevular"
+               asp-action="Index"
+               class="clinic-btn-secondary">
+
+                Tüm Randevular
+
+            </a>
+
+        </div>
+
+    </div>
+
+    @if (!Model.YaklasanRandevular.Any())
+    {
+        <div class="alert alert-info">
+
+            Yaklaşan randevunuz bulunmamaktadır.
+
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive dashboard-table">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Hayvan Adı</th>
+                        <th>Veteriner</th>
+                        <th>Hizmet</th>
+                        <th>Tarih ve Saat</th>
+                        <th>Ücret</th>
+                        <th>Durum</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var randevu in Model.YaklasanRandevular)
+                    {
+                        <tr>
+
+                            <td>@randevu.EvcilHayvan?.Ad</td>
+
+                            <td>@randevu.Veteriner?.AdSoyad</td>
+
+                            <td>@randevu.Hizmet?.Ad</td>
+
+                            <td>
+                                @randevu.TarihSaat.ToString("dd.MM.yyyy HH:mm")
+                            </td>
+
+                            <td>
+                                @randevu.Ucret.ToString("N2") TL
+                            </td>
+
+                            <td>
+
+                                @if (randevu.Durum == RandevuDurumu.Onaylandi)
+                                {
+                                    <span class="badge rounded-pill bg-success">
+                                        Onaylandı
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge rounded-pill bg-warning text-dark">
+                                        Bekliyor
+                                    </span>
+                                }
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+</section>
+
 <section class="dashboard-section">
 
     <div class="dashboard-section-header">
@@ -150,16 +274,23 @@
                                         DateTime.Today).Days;
 
                         <tr>
+
                             <td>@asi.EvcilHayvan?.Ad</td>
+
                             <td>@asi.AsiAdi</td>
+
                             <td>
                                 @asi.SonrakiDozTarihi.ToString("dd.MM.yyyy")
                             </td>
+
                             <td>
+
                                 <span class="badge rounded-pill @(kalanGun <= 7 ? "bg-warning text-dark" : "bg-success")">
                                     @kalanGun gün
                                 </span>
+
                             </td>
+
                         </tr>
                     }
 

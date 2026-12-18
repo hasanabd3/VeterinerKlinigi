@@ -34,16 +34,42 @@ namespace VeterinerKlinigi.Controllers
                 return Challenge();
             }
 
+            // Üyenin evcil hayvanları
             var hayvanlar = await _context.EvcilHayvanlar
                 .Where(h => h.SahipId == userId)
                 .ToListAsync();
 
+            // Toplam aşı sayısı
             var asiSayisi = await _context.AsiKayitlari
                 .CountAsync(a =>
                     a.EvcilHayvan!.SahipId == userId);
 
+            // Yaklaşan aşılar
             var yaklasanAsilar = await _asiService
                 .YaklasanAsilariGetirAsync(userId);
+
+            // Sadece giriş yapan üyeye ait randevular
+            var randevular = _context.Randevular
+                .AsNoTracking()
+                .Where(r =>
+                    r.EvcilHayvan!.SahipId == userId);
+
+            // Toplam randevu sayısı
+            var randevuSayisi = await randevular.CountAsync();
+
+            var simdi = DateTime.Now;
+
+            // Yaklaşan aktif randevular
+            var yaklasanRandevular = await randevular
+                .Include(r => r.EvcilHayvan)
+                .Include(r => r.Veteriner)
+                .Include(r => r.Hizmet)
+                .Where(r =>
+                    r.TarihSaat >= simdi &&
+                    (r.Durum == RandevuDurumu.Bekliyor ||
+                     r.Durum == RandevuDurumu.Onaylandi))
+                .OrderBy(r => r.TarihSaat)
+                .ToListAsync();
 
             var model = new UyePanelViewModel
             {
@@ -51,7 +77,11 @@ namespace VeterinerKlinigi.Controllers
                 AsiSayisi = asiSayisi,
                 YaklasanAsiSayisi = yaklasanAsilar.Count,
                 Hayvanlar = hayvanlar,
-                YaklasanAsilar = yaklasanAsilar
+                YaklasanAsilar = yaklasanAsilar,
+
+                RandevuSayisi = randevuSayisi,
+                YaklasanRandevuSayisi = yaklasanRandevular.Count,
+                YaklasanRandevular = yaklasanRandevular
             };
 
             return View(model);
