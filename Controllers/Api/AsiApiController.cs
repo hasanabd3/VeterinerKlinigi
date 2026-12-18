@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using VeterinerKlinigi.Services;
+using VeterinerKlinigi.DTOs;
 
 namespace VeterinerKlinigi.Controllers.Api
 {
@@ -35,13 +36,13 @@ namespace VeterinerKlinigi.Controllers.Api
             var asilar = await _asiService
                 .AsiTakvimiGetirAsync(evcilHayvanId, userId);
 
-            var sonuc = asilar.Select(a => new
+            var sonuc = asilar.Select(a => new AsiDto
             {
-                a.Id,
+                Id = a.Id,
                 HayvanAdi = a.EvcilHayvan?.Ad,
-                a.AsiAdi,
-                a.AsiTarihi,
-                a.SonrakiDozTarihi
+                AsiAdi = a.AsiAdi,
+                AsiTarihi = a.AsiTarihi,
+                SonrakiDozTarihi = a.SonrakiDozTarihi
             });
 
             return Ok(sonuc);
@@ -60,13 +61,13 @@ namespace VeterinerKlinigi.Controllers.Api
             var asilar = await _asiService
                 .YaklasanAsilariGetirAsync(userId);
 
-            var sonuc = asilar.Select(a => new
+            var sonuc = asilar.Select(a => new AsiDto
             {
-                a.Id,
+                Id = a.Id,
                 HayvanAdi = a.EvcilHayvan?.Ad,
-                a.AsiAdi,
-                a.AsiTarihi,
-                a.SonrakiDozTarihi
+                AsiAdi = a.AsiAdi,
+                AsiTarihi = a.AsiTarihi,
+                SonrakiDozTarihi = a.SonrakiDozTarihi
             });
 
             return Ok(sonuc);

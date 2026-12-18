@@ -7,6 +7,7 @@ using System.Security.Claims;
 using VeterinerKlinigi.Data;
 using VeterinerKlinigi.Models;
 using VeterinerKlinigi.Services;
+using VeterinerKlinigi.DTOs;
 
 namespace VeterinerKlinigi.Controllers.Api
 {
@@ -26,7 +27,6 @@ namespace VeterinerKlinigi.Controllers.Api
             _randevuService = randevuService;
         }
 
-        // GET: api/randevu
         [HttpGet]
         public async Task<IActionResult> GetRandevular()
         {
@@ -69,22 +69,21 @@ namespace VeterinerKlinigi.Controllers.Api
                 })
                 .ToListAsync();
 
-            var sonuc = kayitlar.Select(r => new
+            var sonuc = kayitlar.Select(r => new RandevuDto
             {
-                r.Id,
-                r.EvcilHayvan,
-                r.Veteriner,
-                r.Hizmet,
-                r.TarihSaat,
-                r.Sure,
-                r.Ucret,
+                Id = r.Id,
+                EvcilHayvan = r.EvcilHayvan,
+                Veteriner = r.Veteriner,
+                Hizmet = r.Hizmet,
+                TarihSaat = r.TarihSaat,
+                Sure = r.Sure,
+                Ucret = r.Ucret,
                 Durum = r.Durum.ToString()
             });
 
             return Ok(sonuc);
         }
 
-        // GET: api/randevu/veterinerler?hizmetId=1
         [HttpGet("veterinerler")]
         public async Task<IActionResult> GetVeterinerler(
             [FromQuery] int hizmetId)
@@ -101,11 +100,11 @@ namespace VeterinerKlinigi.Controllers.Api
             var veterinerler = await _context.VeterinerHizmetler
                 .AsNoTracking()
                 .Where(vh => vh.HizmetId == hizmetId)
-                .Select(vh => new
+                .Select(vh => new VeterinerDto
                 {
                     Id = vh.VeterinerId,
-                    vh.Veteriner.AdSoyad,
-                    vh.Veteriner.UzmanlikAlani
+                    AdSoyad = vh.Veteriner.AdSoyad,
+                    UzmanlikAlani = vh.Veteriner.UzmanlikAlani
                 })
                 .Distinct()
                 .OrderBy(v => v.AdSoyad)
@@ -114,7 +113,6 @@ namespace VeterinerKlinigi.Controllers.Api
             return Ok(veterinerler);
         }
 
-        // GET: api/randevu/uygun-saatler
         [HttpGet("uygun-saatler")]
         public async Task<IActionResult> GetUygunSaatler(
             [FromQuery] int veterinerId,
@@ -135,7 +133,7 @@ namespace VeterinerKlinigi.Controllers.Api
                     hizmetId,
                     tarih);
 
-            var sonuc = saatler.Select(s => new
+            var sonuc = saatler.Select(s => new UygunSaatDto
             {
                 TarihSaat = s.ToString("yyyy-MM-ddTHH:mm:ss"),
                 Saat = s.ToString("HH:mm")
@@ -143,10 +141,11 @@ namespace VeterinerKlinigi.Controllers.Api
 
             return Ok(sonuc);
         }
+
         [HttpGet("token")]
         [Authorize(Roles = "Üye")]
         public IActionResult GetToken(
-    [FromServices] IAntiforgery antiforgery)
+            [FromServices] IAntiforgery antiforgery)
         {
             var token = antiforgery.GetAndStoreTokens(HttpContext);
 
@@ -156,7 +155,6 @@ namespace VeterinerKlinigi.Controllers.Api
             });
         }
 
-        // POST: api/randevu
         [HttpPost]
         [Authorize(Roles = "Üye")]
         [ValidateAntiForgeryToken]
@@ -205,5 +203,4 @@ namespace VeterinerKlinigi.Controllers.Api
             public DateTime TarihSaat { get; set; }
         }
     }
-
 }
