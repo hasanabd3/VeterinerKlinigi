@@ -34,6 +34,7 @@
             Temizle
         </a>
     </div>
+
 </form>
 
 <div class="row g-3 mb-4">
@@ -41,8 +42,13 @@
     <div class="col-md-4">
         <div class="card bg-primary text-white h-100">
             <div class="card-body">
-                <h5>Toplam Randevu</h5>
-                <h2>@Model.ToplamRandevu</h2>
+                <h5 class="text-white">
+                    Toplam Randevu
+                </h5>
+
+                <h2 class="text-white">
+                    @Model.ToplamRandevu
+                </h2>
             </div>
         </div>
     </div>
@@ -50,8 +56,13 @@
     <div class="col-md-4">
         <div class="card bg-warning text-dark h-100">
             <div class="card-body">
-                <h5>Bekleyen Randevular</h5>
-                <h2>@Model.BekleyenRandevu</h2>
+                <h5 class="text-dark">
+                    Bekleyen Randevular
+                </h5>
+
+                <h2 class="text-dark">
+                    @Model.BekleyenRandevu
+                </h2>
             </div>
         </div>
     </div>
@@ -59,8 +70,13 @@
     <div class="col-md-4">
         <div class="card bg-success text-white h-100">
             <div class="card-body">
-                <h5>Onaylanan Randevular</h5>
-                <h2>@Model.OnaylananRandevu</h2>
+                <h5 class="text-white">
+                    Onaylanan Randevular
+                </h5>
+
+                <h2 class="text-white">
+                    @Model.OnaylananRandevu
+                </h2>
             </div>
         </div>
     </div>
@@ -68,8 +84,13 @@
     <div class="col-md-4">
         <div class="card bg-danger text-white h-100">
             <div class="card-body">
-                <h5>Reddedilen Randevular</h5>
-                <h2>@Model.ReddedilenRandevu</h2>
+                <h5 class="text-white">
+                    Reddedilen Randevular
+                </h5>
+
+                <h2 class="text-white">
+                    @Model.ReddedilenRandevu
+                </h2>
             </div>
         </div>
     </div>
@@ -77,8 +98,13 @@
     <div class="col-md-4">
         <div class="card bg-info text-dark h-100">
             <div class="card-body">
-                <h5>Tamamlanan Randevular</h5>
-                <h2>@Model.TamamlananRandevu</h2>
+                <h5 class="text-dark">
+                    Tamamlanan Randevular
+                </h5>
+
+                <h2 class="text-dark">
+                    @Model.TamamlananRandevu
+                </h2>
             </div>
         </div>
     </div>
@@ -86,8 +112,13 @@
     <div class="col-md-4">
         <div class="card bg-dark text-white h-100">
             <div class="card-body">
-                <h5>Tamamlanan Randevu Ücretleri</h5>
-                <h2>@Model.ToplamGelir.ToString("N2") TL</h2>
+                <h5 class="text-white">
+                    Tamamlanan Randevu Ücretleri
+                </h5>
+
+                <h2 class="text-white">
+                    @Model.ToplamGelir.ToString("N2") TL
+                </h2>
             </div>
         </div>
     </div>
@@ -101,6 +132,7 @@
         <h4>En Çok Talep Edilen Hizmetler</h4>
 
         <table class="table table-bordered table-striped">
+
             <thead class="table-dark">
                 <tr>
                     <th>Hizmet</th>
@@ -109,6 +141,7 @@
             </thead>
 
             <tbody>
+
                 @if (Model.HizmetRaporu.Any())
                 {
                     foreach (var item in Model.HizmetRaporu)
@@ -127,7 +160,9 @@
                         </td>
                     </tr>
                 }
+
             </tbody>
+
         </table>
 
     </div>
@@ -137,6 +172,7 @@
         <h4>Veteriner Randevu İstatistikleri</h4>
 
         <table class="table table-bordered table-striped">
+
             <thead class="table-dark">
                 <tr>
                     <th>Veteriner</th>
@@ -145,6 +181,7 @@
             </thead>
 
             <tbody>
+
                 @if (Model.VeterinerRaporu.Any())
                 {
                     foreach (var item in Model.VeterinerRaporu)
@@ -163,7 +200,9 @@
                         </td>
                     </tr>
                 }
+
             </tbody>
+
         </table>
 
     </div>
