@@ -108,36 +108,50 @@
                             </li>
                         }
 
-                        @if (User.IsInRole("Üye"))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link"
-                                   asp-area=""
-                                   asp-controller="UyePanel"
-                                   asp-action="Index">
-                                    Üye Paneli
-                                </a>
-                            </li>
+                            @if (User.IsInRole("Üye"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                    asp-area=""
+                                    asp-controller="UyePanel"
+                                    asp-action="Index">
+                                        Üye Paneli
+                                    </a>
+                                </li>
 
-                            <li class="nav-item">
-                                <a class="nav-link"
-                                   asp-area=""
-                                   asp-controller="EvcilHayvan"
-                                   asp-action="Index">
-                                    Hayvanlarım
-                                </a>
-                            </li>
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                    asp-area=""
+                                    asp-controller="EvcilHayvan"
+                                    asp-action="Index">
+                                        Hayvanlarım
+                                    </a>
+                                </li>
 
-                            <li class="nav-item">
-                                <a class="nav-link"
-                                   asp-area=""
-                                   asp-controller="AsiKaydi"
-                                   asp-action="Index">
-                                    Aşılarım
-                                </a>
-                            </li>
-                        }
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                    asp-area=""
+                                    asp-controller="AsiKaydi"
+                                    asp-action="Index">
+                                        Aşılarım
+                                    </a>
+                                </li>
+                            }
+                        
+                            @if (User.IsInRole("Veteriner") &&
+     !User.IsInRole("Admin"))
+{
+    <li class="nav-item">
+        <a class="nav-link"
+           asp-area=""
+           asp-controller="AsiKaydi"
+           asp-action="Index">
 
+            Aşı Yönetimi
+
+        </a>
+    </li>
+}
                         @if (User.IsInRole("Veteriner") ||
                              User.IsInRole("Üye"))
                         {
