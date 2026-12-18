@@ -90,6 +90,24 @@
                             </a>
                         </li>
 
+                        @if (User.IsInRole("Admin") ||
+                             User.IsInRole("Veteriner") ||
+                             User.IsInRole("Üye"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-area=""
+                                   asp-controller="Randevular"
+                                   asp-action="Index">
+
+                                    @(User.IsInRole("Üye")
+                                        ? "Randevularım"
+                                        : "Randevular")
+
+                                </a>
+                            </li>
+                        }
+
                         @if (User.IsInRole("Üye"))
                         {
                             <li class="nav-item">
@@ -120,18 +138,6 @@
                             </li>
                         }
 
-                        @if (User.IsInRole("Admin"))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link"
-                                   asp-area=""
-                                   asp-controller="AsiKaydi"
-                                   asp-action="Index">
-                                    Aşı Yönetimi
-                                </a>
-                            </li>
-                        }
-
                         @if (User.IsInRole("Veteriner") ||
                              User.IsInRole("Üye"))
                         {
@@ -142,6 +148,70 @@
                                    asp-action="Index">
                                     Muayene Notları
                                 </a>
+                            </li>
+                        }
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item dropdown">
+
+                                <a class="nav-link dropdown-toggle"
+                                   href="#"
+                                   role="button"
+                                   data-bs-toggle="dropdown"
+                                   aria-expanded="false">
+                                    Yönetim
+                                </a>
+
+                                <ul class="dropdown-menu">
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-area=""
+                                           asp-controller="AsiKaydi"
+                                           asp-action="Index">
+                                            Aşı Yönetimi
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-area=""
+                                           asp-controller="KlinikCalismaSaatleri"
+                                           asp-action="Index">
+                                            Çalışma Saatleri
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-area=""
+                                           asp-controller="Musaitlikler"
+                                           asp-action="Index">
+                                            Veteriner Müsaitlik
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-area=""
+                                           asp-controller="Kullanicilar"
+                                           asp-action="Index">
+                                            Kullanıcı Yönetimi
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-area=""
+                                           asp-controller="Raporlar"
+                                           asp-action="Index">
+                                            Raporlar
+                                        </a>
+                                    </li>
+
+                                </ul>
+
                             </li>
                         }
 

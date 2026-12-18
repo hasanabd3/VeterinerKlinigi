@@ -1,0 +1,59 @@
+﻿@model VeterinerKlinigi.Models.Veteriner
+
+@{
+    ViewData["Title"] = "Veteriner Hesap Eşleştirme";
+}
+
+<h1>Veteriner Hesap Eşleştirme</h1>
+
+<hr />
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h4>@Model.AdSoyad</h4>
+
+        <p class="text-muted">
+            Uzmanlık Alanı: @Model.UzmanlikAlani
+        </p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+
+        <form asp-action="Edit"
+              asp-route-id="@Model.Id"
+              method="post">
+
+            <div asp-validation-summary="All"
+                 class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="KullaniciId" class="form-label">
+                    Veteriner Kullanıcı Hesabı
+                </label>
+
+                <select asp-for="KullaniciId"
+                        asp-items="ViewBag.Kullanicilar"
+                        class="form-select">
+
+                    <option value="">Hesap seçiniz</option>
+
+                </select>
+
+                <span class="form-text">
+                    Sadece Veteriner rolüne sahip uygun kullanıcılar listelenir.
+                </span>
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Kaydet
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Vazgeç
+            </a>
+
+        </form>
+    </div>
+</div>
