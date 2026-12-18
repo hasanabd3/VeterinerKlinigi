@@ -1,46 +1,62 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>@ViewData["Title"] - Veteriner Kliniği</title>
 
     <script type="importmap"></script>
 
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/VeterinerKlinigi.styles.css" asp-append-version="true" />
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/VeterinerKlinigi.styles.css"
+          asp-append-version="true" />
 </head>
 
 <body>
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
 
-                <a class="navbar-brand"
+    <header class="clinic-header">
+
+        <nav class="navbar navbar-expand-xl navbar-light clinic-navbar">
+
+            <div class="container-fluid px-lg-4">
+
+                <a class="navbar-brand clinic-brand"
                    asp-area=""
                    asp-controller="Home"
                    asp-action="Index">
+
+                    <span class="brand-icon">🐾</span>
                     Veteriner Kliniği
+
                 </a>
 
                 <button class="navbar-toggler"
                         type="button"
                         data-bs-toggle="collapse"
-                        data-bs-target=".navbar-collapse"
+                        data-bs-target="#navbarSupportedContent"
                         aria-controls="navbarSupportedContent"
                         aria-expanded="false"
                         aria-label="Menüyü aç">
+
                     <span class="navbar-toggler-icon"></span>
+
                 </button>
 
-                <div class="navbar-collapse collapse d-lg-inline-flex justify-content-between"
+                <div class="collapse navbar-collapse"
                      id="navbarSupportedContent">
 
-                    <ul class="navbar-nav flex-grow-1">
+                    <ul class="navbar-nav me-auto">
 
                         <li class="nav-item">
-                            <a class="nav-link text-dark"
+                            <a class="nav-link"
                                asp-area=""
                                asp-controller="Home"
                                asp-action="Index">
@@ -49,104 +65,217 @@
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link text-dark"
+                            <a class="nav-link"
                                asp-area=""
                                asp-controller="Hizmetler"
                                asp-action="Index">
-                                Hizmetler
+
+                                @(User.IsInRole("Admin")
+                                    ? "Hizmet Yönetimi"
+                                    : "Hizmetler")
+
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link text-dark"
+                            <a class="nav-link"
                                asp-area=""
                                asp-controller="Veterinerler"
                                asp-action="Index">
-                                Veterinerler
+
+                                @(User.IsInRole("Admin")
+                                    ? "Veteriner Yönetimi"
+                                    : "Veterinerler")
+
                             </a>
                         </li>
 
-                        @if (User.IsInRole("Üye"))
+                        @if (User.IsInRole("Admin") ||
+                             User.IsInRole("Veteriner") ||
+                             User.IsInRole("Üye"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark"
+                                <a class="nav-link"
                                    asp-area=""
-                                   asp-controller="UyePanel"
+                                   asp-controller="Randevular"
                                    asp-action="Index">
-                                    Üye Paneli
+
+                                    @(User.IsInRole("Üye")
+                                        ? "Randevularım"
+                                        : "Randevular")
+
                                 </a>
                             </li>
+                        }
 
-                            <li class="nav-item">
-                                <a class="nav-link text-dark"
-                                   asp-area=""
-                                   asp-controller="EvcilHayvan"
-                                   asp-action="Index">
-                                    Hayvanlarım
-                                </a>
-                            </li>
+                            @if (User.IsInRole("Üye"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                    asp-area=""
+                                    asp-controller="UyePanel"
+                                    asp-action="Index">
+                                        Üye Paneli
+                                    </a>
+                                </li>
 
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                    asp-area=""
+                                    asp-controller="EvcilHayvan"
+                                    asp-action="Index">
+                                        Hayvanlarım
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                    asp-area=""
+                                    asp-controller="AsiKaydi"
+                                    asp-action="Index">
+                                        Aşılarım
+                                    </a>
+                                </li>
+                            }
+                            @if (User.IsInRole("Veteriner") &&
+     !User.IsInRole("Admin"))
+{
+    <li class="nav-item">
+        <a class="nav-link"
+           asp-area=""
+           asp-controller="AsiKaydi"
+           asp-action="Index">
+
+            Aşı Yönetimi
+
+        </a>
+    </li>
+}
+                        @if (User.IsInRole("Veteriner") ||
+                             User.IsInRole("Üye"))
+                        {
                             <li class="nav-item">
-                                <a class="nav-link text-dark"
+                                <a class="nav-link"
                                    asp-area=""
-                                   asp-controller="AsiKaydi"
+                                   asp-controller="MuayeneNotu"
                                    asp-action="Index">
-                                    Aşılarım
+                                    Muayene Notları
                                 </a>
                             </li>
                         }
 
                         @if (User.IsInRole("Admin"))
                         {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark"
-                                   asp-area=""
-                                   asp-controller="AsiKaydi"
-                                   asp-action="Index">
-                                    Aşı Yönetimi
+                            <li class="nav-item dropdown">
+
+                                <a class="nav-link dropdown-toggle"
+                                   href="#"
+                                   role="button"
+                                   data-bs-toggle="dropdown"
+                                   aria-expanded="false">
+                                    Yönetim
                                 </a>
+
+                                <ul class="dropdown-menu">
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-area=""
+                                           asp-controller="AsiKaydi"
+                                           asp-action="Index">
+                                            Aşı Yönetimi
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-area=""
+                                           asp-controller="KlinikCalismaSaatleri"
+                                           asp-action="Index">
+                                            Çalışma Saatleri
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-area=""
+                                           asp-controller="Musaitlikler"
+                                           asp-action="Index">
+                                            Veteriner Müsaitlik
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-area=""
+                                           asp-controller="Kullanicilar"
+                                           asp-action="Index">
+                                            Kullanıcı Yönetimi
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-area=""
+                                           asp-controller="Raporlar"
+                                           asp-action="Index">
+                                            Raporlar
+                                        </a>
+                                    </li>
+
+                                </ul>
+
                             </li>
                         }
-
-                        <li class="nav-item">
-                            <a class="nav-link text-dark"
-                               asp-area=""
-                               asp-controller="Home"
-                               asp-action="Privacy">
-                                Gizlilik
-                            </a>
-                        </li>
 
                     </ul>
 
                     <partial name="_LoginPartial" />
 
                 </div>
+
             </div>
+
         </nav>
+
     </header>
 
-    <div class="container">
+    <div class="container clinic-main">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
+    <footer class="clinic-footer">
+
         <div class="container">
-            &copy; 2026 - Veteriner Kliniği -
-            <a asp-area=""
-               asp-controller="Home"
-               asp-action="Privacy">
-                Gizlilik
-            </a>
+
+            <div class="clinic-footer-content">
+
+                <span>
+                    &copy; @DateTime.Now.Year - Veteriner Kliniği
+                </span>
+
+                <a asp-area=""
+                   asp-controller="Home"
+                   asp-action="Privacy">
+                    Gizlilik
+                </a>
+
+            </div>
+
         </div>
+
     </footer>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
 </html>

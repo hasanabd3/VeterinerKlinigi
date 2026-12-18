@@ -2,19 +2,30 @@
 
 @{
     ViewData["Title"] = "Aşı Kayıtları";
+
+    var adminMi = User.IsInRole("Admin");
+
+    var duzenleyebilirMi =
+        adminMi || User.IsInRole("Veteriner");
 }
 
 <h2 class="mb-4">Aşı Kayıtları</h2>
 
-@if (User.IsInRole("Admin"))
+@if (duzenleyebilirMi)
 {
-    <a asp-action="Create" class="btn btn-success mb-3">
+    <a asp-action="Create"
+       class="btn btn-success mb-3">
+
         Yeni Aşı Kaydı Ekle
+
     </a>
 }
 
-<a asp-action="YaklasanAsilar" class="btn btn-primary mb-3">
+<a asp-action="YaklasanAsilar"
+   class="btn btn-primary mb-3">
+
     Yaklaşan Aşılar
+
 </a>
 
 @if (!Model.Any())
@@ -26,8 +37,11 @@
 else
 {
     <div class="table-responsive">
+
         <table class="table table-bordered table-hover">
+
             <thead class="table-light">
+
                 <tr>
                     <th>Hayvan Adı</th>
                     <th>Aşı Adı</th>
@@ -35,42 +49,67 @@ else
                     <th>Sonraki Doz Tarihi</th>
                     <th>İşlemler</th>
                 </tr>
+
             </thead>
 
             <tbody>
+
                 @foreach (var asi in Model)
                 {
                     <tr>
+
                         <td>@asi.EvcilHayvan?.Ad</td>
+
                         <td>@asi.AsiAdi</td>
-                        <td>@asi.AsiTarihi.ToString("dd.MM.yyyy")</td>
-                        <td>@asi.SonrakiDozTarihi.ToString("dd.MM.yyyy")</td>
 
                         <td>
+                            @asi.AsiTarihi.ToString("dd.MM.yyyy")
+                        </td>
+
+                        <td>
+                            @asi.SonrakiDozTarihi.ToString("dd.MM.yyyy")
+                        </td>
+
+                        <td>
+
                             <a asp-action="Details"
                                asp-route-id="@asi.Id"
                                class="btn btn-info btn-sm">
+
                                 Detay
+
                             </a>
 
-                            @if (User.IsInRole("Admin"))
+                            @if (duzenleyebilirMi)
                             {
                                 <a asp-action="Edit"
                                    asp-route-id="@asi.Id"
                                    class="btn btn-warning btn-sm">
-                                    Düzenle
-                                </a>
 
+                                    Düzenle
+
+                                </a>
+                            }
+
+                            @if (adminMi)
+                            {
                                 <a asp-action="Delete"
                                    asp-route-id="@asi.Id"
                                    class="btn btn-danger btn-sm">
+
                                     Sil
+
                                 </a>
                             }
+
                         </td>
+
                     </tr>
                 }
+
             </tbody>
+
         </table>
+
     </div>
 }

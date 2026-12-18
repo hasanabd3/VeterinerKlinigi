@@ -1,0 +1,71 @@
+﻿@model VeterinerKlinigi.Models.KlinikCalismaSaati
+
+@{
+    ViewData["Title"] = "Çalışma Saati Sil";
+
+    string[] gunler = {
+        "Pazar",
+        "Pazartesi",
+        "Salı",
+        "Çarşamba",
+        "Perşembe",
+        "Cuma",
+        "Cumartesi"
+    };
+}
+
+<h1>Çalışma Saati Sil</h1>
+
+<div class="alert alert-warning">
+    Bu çalışma saatini silmek istediğinizden emin misiniz?
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+
+        <dl class="row">
+
+            <dt class="col-sm-3">Gün</dt>
+            <dd class="col-sm-9">
+                @gunler[(int)Model.Gun]
+            </dd>
+
+            <dt class="col-sm-3">Açılış Saati</dt>
+            <dd class="col-sm-9">
+                @(Model.AcikMi
+                    ? Model.AcilisSaati.ToString("HH:mm")
+                    : "-")
+            </dd>
+
+            <dt class="col-sm-3">Kapanış Saati</dt>
+            <dd class="col-sm-9">
+                @(Model.AcikMi
+                    ? Model.KapanisSaati.ToString("HH:mm")
+                    : "-")
+            </dd>
+
+            <dt class="col-sm-3">Durum</dt>
+            <dd class="col-sm-9">
+                @(Model.AcikMi ? "Açık" : "Kapalı")
+            </dd>
+
+        </dl>
+
+    </div>
+</div>
+
+<form asp-action="Delete"
+      asp-route-id="@Model.Id"
+      method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <button type="submit" class="btn btn-danger">
+        Sil
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Vazgeç
+    </a>
+
+</form>

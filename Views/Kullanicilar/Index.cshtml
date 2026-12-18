@@ -1,0 +1,89 @@
+﻿@model IEnumerable<Microsoft.AspNetCore.Identity.IdentityUser>
+
+@{
+    ViewData["Title"] = "Kullanıcı Yönetimi";
+    var roller = (Dictionary<string, string>)ViewBag.Roller;
+}
+
+<h1 class="mb-4">Kullanıcı Yönetimi</h1>
+
+@if (TempData["Basari"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Basari"]
+    </div>
+}
+
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Hata"]
+    </div>
+}
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>E-posta</th>
+                <th>Mevcut Rol</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Email</td>
+
+                    <td>
+                        <span class="badge bg-primary">
+                            @roller[item.Id]
+                        </span>
+                    </td>
+
+                    <td>
+                        @if (roller[item.Id].Split(", ").Contains("Admin"))
+                        {
+                            <span class="text-muted">
+                                Yönetici hesabı
+                            </span>
+                        }
+                        else
+                        {
+                            <form asp-action="RolDegistir"
+                                  method="post"
+                                  class="d-flex gap-2">
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@item.Id" />
+
+                                <select name="rol" class="form-select">
+
+                                    <option value="Üye"
+                                            selected="@(roller[item.Id] == "Üye")">
+                                        Üye
+                                    </option>
+
+                                    <option value="Veteriner"
+                                            selected="@(roller[item.Id] == "Veteriner")">
+                                        Veteriner
+                                    </option>
+
+                                </select>
+
+                                <button type="submit"
+                                        class="btn btn-primary">
+                                    Güncelle
+                                </button>
+
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

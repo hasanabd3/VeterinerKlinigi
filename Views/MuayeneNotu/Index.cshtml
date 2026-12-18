@@ -1,0 +1,73 @@
+﻿@model IEnumerable<VeterinerKlinigi.Models.Randevu>
+
+@{
+    ViewData["Title"] = "Muayene Notları";
+}
+
+<h2 class="mb-4">Muayene Notları</h2>
+
+@if (TempData["Basari"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Basari"]
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Henüz görüntülenebilecek muayene kaydı bulunmamaktadır.
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Hayvan Adı</th>
+                    <th>Veteriner</th>
+                    <th>Hizmet</th>
+                    <th>Muayene Tarihi</th>
+                    <th>Muayene Notu</th>
+
+                    @if (User.IsInRole("Veteriner"))
+                    {
+                        <th>İşlemler</th>
+                    }
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var randevu in Model)
+                {
+                    <tr>
+                        <td>@randevu.EvcilHayvan.Ad</td>
+                        <td>@randevu.Veteriner.AdSoyad</td>
+                        <td>@randevu.Hizmet.Ad</td>
+                        <td>
+                            @randevu.TarihSaat.ToString("dd.MM.yyyy HH:mm")
+                        </td>
+                        <td style="white-space: pre-wrap; overflow-wrap: anywhere;">@(string.IsNullOrWhiteSpace(randevu.MuayeneNotu)
+                                ? "Henüz not eklenmedi."
+                                : randevu.MuayeneNotu)</td>
+
+                        @if (User.IsInRole("Veteriner"))
+                        {
+                            <td>
+                                <a asp-action="Edit"
+                                   asp-route-id="@randevu.Id"
+                                   class="btn btn-primary btn-sm">
+
+                                    @(string.IsNullOrWhiteSpace(randevu.MuayeneNotu)
+                                        ? "Not Ekle"
+                                        : "Düzenle")
+                                </a>
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

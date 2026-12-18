@@ -1,0 +1,76 @@
+﻿@model IEnumerable<VeterinerKlinigi.Models.Musaitlik>
+
+@{
+    ViewData["Title"] = "Veteriner Müsaitlik Yönetimi";
+
+    string[] gunler = {
+        "Pazar", "Pazartesi", "Salı",
+        "Çarşamba", "Perşembe", "Cuma", "Cumartesi"
+    };
+}
+
+<h1>Veteriner Müsaitlik Yönetimi</h1>
+
+<hr />
+
+@if (TempData["Basari"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Basari"]
+    </div>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-success">
+        Yeni Müsaitlik Ekle
+    </a>
+</p>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Veteriner</th>
+                <th>Gün</th>
+                <th>Başlangıç Saati</th>
+                <th>Bitiş Saati</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Veteriner.AdSoyad</td>
+                    <td>@gunler[(int)item.Gun]</td>
+                    <td>@item.BaslangicSaati.ToString("HH:mm")</td>
+                    <td>@item.BitisSaati.ToString("HH:mm")</td>
+
+                    <td>
+                        <a asp-action="Edit"
+                           asp-route-id="@item.Id"
+                           class="btn btn-warning btn-sm">
+                            Düzenle
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-id="@item.Id"
+                           class="btn btn-danger btn-sm">
+                            Sil
+                        </a>
+                    </td>
+                </tr>
+            }
+
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="5" class="text-center">
+                        Henüz müsaitlik tanımlanmamıştır.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

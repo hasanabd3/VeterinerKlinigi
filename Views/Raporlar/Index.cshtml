@@ -1,0 +1,210 @@
+﻿@model VeterinerKlinigi.Controllers.RaporViewModel
+
+@{
+    ViewData["Title"] = "Raporlar ve İstatistikler";
+}
+
+<h1 class="mb-4">Raporlar ve İstatistikler</h1>
+
+<form method="get" asp-action="Index"
+      class="row g-3 mb-4">
+
+    <div class="col-md-4">
+        <label class="form-label">Başlangıç Tarihi</label>
+        <input type="date"
+               name="baslangic"
+               value="@Model.Baslangic?.ToString("yyyy-MM-dd")"
+               class="form-control" />
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label">Bitiş Tarihi</label>
+        <input type="date"
+               name="bitis"
+               value="@Model.Bitis?.ToString("yyyy-MM-dd")"
+               class="form-control" />
+    </div>
+
+    <div class="col-md-4 d-flex align-items-end gap-2">
+        <button type="submit" class="btn btn-primary">
+            Filtrele
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Temizle
+        </a>
+    </div>
+
+</form>
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-4">
+        <div class="card bg-primary text-white h-100">
+            <div class="card-body">
+                <h5 class="text-white">
+                    Toplam Randevu
+                </h5>
+
+                <h2 class="text-white">
+                    @Model.ToplamRandevu
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-warning text-dark h-100">
+            <div class="card-body">
+                <h5 class="text-dark">
+                    Bekleyen Randevular
+                </h5>
+
+                <h2 class="text-dark">
+                    @Model.BekleyenRandevu
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-success text-white h-100">
+            <div class="card-body">
+                <h5 class="text-white">
+                    Onaylanan Randevular
+                </h5>
+
+                <h2 class="text-white">
+                    @Model.OnaylananRandevu
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-danger text-white h-100">
+            <div class="card-body">
+                <h5 class="text-white">
+                    Reddedilen Randevular
+                </h5>
+
+                <h2 class="text-white">
+                    @Model.ReddedilenRandevu
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-info text-dark h-100">
+            <div class="card-body">
+                <h5 class="text-dark">
+                    Tamamlanan Randevular
+                </h5>
+
+                <h2 class="text-dark">
+                    @Model.TamamlananRandevu
+                </h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-dark text-white h-100">
+            <div class="card-body">
+                <h5 class="text-white">
+                    Tamamlanan Randevu Ücretleri
+                </h5>
+
+                <h2 class="text-white">
+                    @Model.ToplamGelir.ToString("N2") TL
+                </h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row g-4">
+
+    <div class="col-md-6">
+
+        <h4>En Çok Talep Edilen Hizmetler</h4>
+
+        <table class="table table-bordered table-striped">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Hizmet</th>
+                    <th>Randevu Sayısı</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @if (Model.HizmetRaporu.Any())
+                {
+                    foreach (var item in Model.HizmetRaporu)
+                    {
+                        <tr>
+                            <td>@item.Ad</td>
+                            <td>@item.Adet</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="2" class="text-center">
+                            Kayıt bulunamadı.
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <h4>Veteriner Randevu İstatistikleri</h4>
+
+        <table class="table table-bordered table-striped">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Veteriner</th>
+                    <th>Randevu Sayısı</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @if (Model.VeterinerRaporu.Any())
+                {
+                    foreach (var item in Model.VeterinerRaporu)
+                    {
+                        <tr>
+                            <td>@item.Ad</td>
+                            <td>@item.Adet</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="2" class="text-center">
+                            Kayıt bulunamadı.
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
